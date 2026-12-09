@@ -1,15 +1,41 @@
+/* 上慶企業社 菱形網指南 — Ghost 風格
+ * 依據 VoltAgent/awesome-design-md 的 Ghost DESIGN.md（第三方分析，非 Ghost 官方）
+ * 白底、粗黑 Inter 標題、黑色 6px 按鈕、單一螢光綠點綴（只用在結尾 CTA）
+ * 中文字體仍以 Noto Sans TC 為主，Inter 負責拉丁字母與數字
+ */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
 :root {
-  --bg: #f7f8fa;
-  --surface: #ffffff;
-  --surface-alt: #f0f4f1;
-  --text: #1b2420;
-  --muted: #4b5b53;
-  --border: #d5ded9;
-  --brand: #176b3b;
-  --brand-dark: #104e2a;
-  --accent: #b45309;
-  --radius: 10px;
-  --max-width: 1040px;
+  --canvas: #ffffff;
+  --primary: #15171a;
+  --ink: #000000;
+  --ink-hero: #112220;
+  --ink-strong: #111827;
+  --body-slate: #334155;
+  --body-grey: #374151;
+  --ink-muted: #64748b;
+  --ink-soft: #6b7280;
+  --muted-grey: #9ca3af;
+  --on-dark: #ffffff;
+  --on-dark-muted: #94a3b8;
+  --on-dark-soft: #cbd5e1;
+  --accent-lime: #d1ff19;
+  --lime-deep: #1a2e05;
+  --lime-soft: #bef264;
+  --surface-navy: #0f172a;
+  --surface-slate: #e2e8f0;
+  --canvas-soft: #f1f5f9;
+  --surface-grey: #f3f4f6;
+  --surface-code: #f0f6f9;
+  --hairline: #e5e7eb;
+  --control-line: #d1d5db;
+  --code-line: #e1eaef;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+  --max-width: 1200px;
+  --text-width: 720px;
 }
 
 *,
@@ -25,22 +51,25 @@ html {
 
 body {
   margin: 0;
-  font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif;
-  line-height: 1.75;
-  color: var(--text);
-  background: var(--bg);
+  font-family: "Inter", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--body-grey);
+  background: var(--canvas);
 }
 
 a {
-  color: var(--brand);
+  color: var(--ink-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 a:hover {
-  color: var(--brand-dark);
+  color: var(--ink);
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--ink);
   outline-offset: 2px;
 }
 
@@ -48,10 +77,10 @@ a:hover {
   position: absolute;
   inset-inline-start: 1rem;
   inset-block-start: -4rem;
-  background: var(--brand-dark);
+  background: var(--primary);
   color: #fff;
   padding: 0.5rem 1rem;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   text-decoration: none;
   z-index: 100;
 }
@@ -61,13 +90,14 @@ a:hover {
 }
 
 .container {
-  width: min(100% - 2rem, var(--max-width));
+  width: min(100% - 3rem, var(--max-width));
   margin-inline: auto;
 }
 
+/* ---- 頂部導覽：94px 白色橫條，黑色 CTA ---- */
 .site-header {
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
+  background: var(--canvas);
+  border-bottom: 1px solid var(--hairline);
 }
 
 .header-inner {
@@ -76,7 +106,8 @@ a:hover {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem 1.5rem;
-  padding-block: 0.9rem;
+  padding-block: 1.25rem;
+  min-height: 72px;
 }
 
 .brand {
@@ -84,17 +115,18 @@ a:hover {
   align-items: baseline;
   gap: 0.5rem;
   text-decoration: none;
-  color: var(--text);
+  color: var(--ink);
 }
 
 .brand-name {
-  font-size: 1.2rem;
-  font-weight: 700;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.4px;
 }
 
 .brand-sub {
   font-size: 0.95rem;
-  color: var(--brand);
+  color: var(--ink-muted);
   font-weight: 600;
 }
 
@@ -102,7 +134,7 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 1rem;
+  gap: 0.25rem 0.5rem;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -110,100 +142,127 @@ a:hover {
 
 .nav-list a {
   text-decoration: none;
-  color: var(--text);
+  color: var(--ink);
+  font-size: 0.9375rem;
   font-weight: 500;
-  padding: 0.35rem 0.55rem;
-  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+}
+
+.nav-list a:hover {
+  background: var(--surface-grey);
 }
 
 .nav-list a[aria-current="page"] {
-  color: var(--brand-dark);
-  background: var(--surface-alt);
+  color: var(--ink);
   font-weight: 700;
+  box-shadow: inset 0 -2px 0 var(--ink);
+  border-radius: 0;
 }
 
 .nav-list a.nav-cta {
-  background: var(--brand);
-  color: #fff;
-  padding: 0.4rem 0.85rem;
+  background: var(--primary);
+  color: var(--on-dark);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  height: 39px;
+  display: inline-flex;
+  align-items: center;
+  box-shadow: 0 0 1px rgba(0, 0, 0, 0.1), 0 2px 6px rgba(0, 0, 0, 0.03);
 }
 
 .nav-list a.nav-cta:hover {
-  background: var(--brand-dark);
+  background: var(--ink);
 }
 
 .main-content {
-  padding-block: 2rem 3.5rem;
+  padding-block: 3rem 4.5rem;
 }
 
+/* ---- Hero：白底、大標題、小寫大寫眉題 ---- */
 .hero {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: clamp(1.5rem, 3vw, 2.5rem);
-  margin-block-end: 2rem;
+  padding-block: 2rem 3rem;
+  margin-block-end: 1rem;
 }
 
 .hero-kicker {
-  margin: 0 0 0.5rem;
-  color: var(--brand);
+  margin: 0 0 1rem;
+  color: var(--ink-muted);
+  font-size: 0.75rem;
   font-weight: 700;
-  font-size: 0.95rem;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
 }
 
 .hero h1,
 .page-head h1,
 .article-head h1 {
-  margin: 0 0 0.75rem;
-  line-height: 1.3;
-  font-size: clamp(1.55rem, 2.8vw, 2.2rem);
+  margin: 0 0 1rem;
+  color: var(--ink-hero);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1.2px;
+  font-size: clamp(2rem, 5vw, 3rem);
 }
 
 .hero-lead,
 .page-lead {
   margin: 0;
-  color: var(--muted);
-  max-width: 65ch;
+  color: var(--body-slate);
+  font-size: 1.25rem;
+  line-height: 1.8;
+  max-width: 672px;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-block-start: 1.25rem;
+  margin-block-start: 1.75rem;
 }
 
+/* ---- 按鈕：黑色 6px 日常按鈕 ---- */
 .btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   text-decoration: none;
+  font-size: 0.875rem;
   font-weight: 600;
-  padding: 0.65rem 1.15rem;
-  border-radius: 8px;
+  line-height: 1.5;
+  padding: 0.5rem 1rem;
+  min-height: 39px;
+  border-radius: var(--radius-sm);
   border: 1px solid transparent;
+  box-shadow: 0 0 1px rgba(0, 0, 0, 0.1), 0 2px 6px rgba(0, 0, 0, 0.03);
 }
 
 .btn-primary {
-  background: var(--brand);
-  color: #fff;
+  background: var(--primary);
+  color: var(--on-dark);
 }
 
 .btn-primary:hover {
-  background: var(--brand-dark);
-  color: #fff;
+  background: var(--ink);
+  color: var(--on-dark);
 }
 
 .btn-secondary {
-  background: var(--surface);
-  color: var(--brand-dark);
-  border-color: var(--brand);
+  background: var(--canvas);
+  color: var(--ink-strong);
+  border-color: var(--control-line);
+  box-shadow: none;
 }
 
 .btn-secondary:hover {
-  background: var(--surface-alt);
+  background: var(--surface-grey);
+  color: var(--ink);
 }
 
+/* ---- 區塊與卡片：白底、8px、細線、淺陰影 ---- */
 .section {
-  margin-block-start: 2.25rem;
+  margin-block-start: 3rem;
 }
 
 .section-head {
@@ -211,71 +270,97 @@ a:hover {
   align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
-  margin-block-end: 1rem;
+  margin-block-end: 1.5rem;
+}
+
+.section-head a {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.section-head a:hover {
+  color: var(--ink);
 }
 
 .section-head h2,
 .section h2 {
   margin: 0 0 1rem;
-  font-size: 1.35rem;
+  color: var(--ink);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.4px;
 }
 
 .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1rem;
+  gap: 1.75rem;
 }
 
 .card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.25rem;
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  box-shadow: 0 0 1px rgba(0, 0, 0, 0.1), 0 2px 6px rgba(0, 0, 0, 0.03);
 }
 
 .card h2,
 .card h3 {
   margin: 0;
-  font-size: 1.15rem;
-  line-height: 1.4;
+  color: var(--ink-strong);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0;
 }
 
 .card h2 a,
 .card h3 a {
   text-decoration: none;
-  color: var(--text);
+  color: var(--ink-strong);
 }
 
 .card h2 a:hover,
 .card h3 a:hover {
-  color: var(--brand);
+  color: var(--ink);
 }
 
 .card p {
   margin: 0;
-  color: var(--muted);
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.6;
 }
 
 .card-meta {
-  font-size: 0.875rem;
-  color: var(--muted);
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
 }
 
 .card-link {
   margin-block-start: auto;
+  padding-block-start: 0.5rem;
   font-weight: 600;
+  font-size: 0.9375rem;
   text-decoration: none;
+  color: var(--ink-strong);
 }
 
+.card-link:hover {
+  color: var(--ink);
+}
+
+/* ---- 文章頁：672px 內文欄 ---- */
 .article-shell {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: clamp(1.25rem, 3vw, 2.5rem);
-  max-width: 78ch;
+  max-width: var(--text-width);
   margin-inline: auto;
 }
 
@@ -284,10 +369,19 @@ a:hover {
   flex-wrap: wrap;
   gap: 0.35rem;
   list-style: none;
-  margin: 0 0 1rem;
+  margin: 0 0 1.5rem;
   padding: 0;
-  font-size: 0.9rem;
-  color: var(--muted);
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+.breadcrumb a {
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  color: var(--ink);
 }
 
 .breadcrumb li + li::before {
@@ -295,34 +389,47 @@ a:hover {
   margin-inline-end: 0.35rem;
 }
 
+.article-head h1 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
 .article-meta {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1.25rem;
-  margin: 0 0 1.5rem;
-  font-size: 0.92rem;
-  color: var(--muted);
-  border-bottom: 1px solid var(--border);
+  margin: 0 0 2rem;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--hairline);
   padding-bottom: 1rem;
 }
 
+.prose {
+  font-size: 1.125rem;
+  line-height: 1.9;
+  color: var(--body-grey);
+}
+
 .prose h2 {
-  margin-block: 2rem 0.75rem;
-  font-size: 1.4rem;
-  line-height: 1.35;
-  border-left: 4px solid var(--brand);
-  padding-inline-start: 0.7rem;
+  margin-block: 2.5rem 1rem;
+  color: var(--ink);
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.4px;
 }
 
 .prose h3 {
-  margin-block: 1.4rem 0.5rem;
-  font-size: 1.15rem;
+  margin-block: 2rem 0.75rem;
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 600;
 }
 
 .prose p,
 .prose ul,
 .prose ol {
-  margin-block: 0.85rem;
+  margin-block: 1rem;
 }
 
 .prose ul,
@@ -330,10 +437,38 @@ a:hover {
   padding-inline-start: 1.4rem;
 }
 
+.prose li {
+  margin-block: 0.35rem;
+}
+
+.prose strong {
+  color: var(--ink-strong);
+  font-weight: 700;
+}
+
 .prose img {
   max-width: 100%;
   height: auto;
-  border-radius: 6px;
+  border-radius: var(--radius-lg);
+}
+
+.prose blockquote {
+  margin: 2rem 0;
+  padding: 0 0 0 1.25rem;
+  border-inline-start: 3px solid var(--hairline);
+  font-family: Georgia, "Noto Serif TC", serif;
+  font-size: 1.5rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.prose code {
+  font-family: Menlo, ui-monospace, "SFMono-Regular", monospace;
+  font-size: 0.9em;
+  background: var(--surface-code);
+  border: 1px solid var(--code-line);
+  border-radius: 5px;
+  padding: 0.2em 0.4em;
 }
 
 .table-wrapper {
@@ -341,17 +476,17 @@ a:hover {
   max-inline-size: 100%;
   max-block-size: min(500px, 80vh);
   container-type: inline-size;
-  margin-block: 1.25rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--surface);
+  margin-block: 1.5rem;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  background: var(--canvas);
 }
 
 .prose table {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
 }
 
 .prose thead {
@@ -362,16 +497,16 @@ a:hover {
 
 .prose th,
 .prose td {
-  padding: 0.7rem 0.85rem;
+  padding: 0.75rem 0.85rem;
   text-align: left;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--hairline);
   vertical-align: top;
 }
 
 .prose thead th {
-  background: var(--surface-alt);
+  background: var(--surface-grey);
   font-weight: 700;
-  color: var(--text);
+  color: var(--ink);
 }
 
 @container (width < 560px) {
@@ -389,12 +524,12 @@ a:hover {
   }
 
   .table-wrapper tr {
-    border-bottom: 2px solid var(--border);
+    border-bottom: 2px solid var(--hairline);
     padding: 0.5rem 0;
   }
 
   .table-wrapper td {
-    border-bottom: 1px dashed var(--border);
+    border-bottom: 1px dashed var(--hairline);
     padding: 0.4rem 0.85rem;
   }
 
@@ -404,55 +539,108 @@ a:hover {
 
   .table-wrapper td:first-child {
     font-weight: 700;
-    background: var(--surface-alt);
+    background: var(--surface-grey);
   }
 
   .table-wrapper td:not(:first-child)::before {
     content: attr(data-label) "：";
     font-weight: 600;
-    color: var(--muted);
+    color: var(--ink-muted);
   }
 }
 
+/* ---- 結尾 CTA：Ghost closer — 近黑底 + 螢光綠大按鈕 ---- */
 .article-cta {
-  margin-block-start: 2.25rem;
-  padding: 1.25rem 1.5rem;
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  margin-block-start: 3rem;
+  padding: 2.5rem 2rem;
+  background: var(--primary);
+  color: var(--on-dark-muted);
+  border-radius: var(--radius-lg);
+  text-align: center;
 }
 
 .article-cta h2 {
-  margin: 0 0 0.5rem;
-  font-size: 1.2rem;
+  margin: 0 0 0.75rem;
+  color: var(--on-dark);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.4px;
 }
 
 .article-cta p {
-  margin: 0;
+  margin: 0 auto 1.5rem;
+  max-width: 56ch;
+  color: var(--on-dark-soft);
 }
 
+.article-cta .hero-actions {
+  justify-content: center;
+  margin-block-start: 0;
+}
+
+.article-cta .btn-primary {
+  background: var(--accent-lime);
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 600;
+  padding: 1rem 1.5rem;
+  min-height: 62px;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+.article-cta .btn-primary:hover {
+  background: var(--lime-soft);
+  color: var(--ink);
+}
+
+.article-cta .btn-secondary {
+  background: transparent;
+  color: var(--on-dark);
+  border-color: var(--on-dark-muted);
+  box-shadow: none;
+}
+
+.article-cta .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--on-dark);
+}
+
+/* ---- 頁尾：近黑底、灰字連結、螢光綠 LINE 連結 ---- */
 .site-footer {
-  background: var(--surface);
-  border-top: 1px solid var(--border);
-  padding-block: 2rem 1.5rem;
-  font-size: 0.92rem;
-  color: var(--muted);
+  background: var(--primary);
+  color: var(--on-dark-muted);
+  padding-block: 3rem 2rem;
+  font-size: 0.9375rem;
 }
 
 .footer-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1.5rem;
+  gap: 2rem;
 }
 
 .footer-title {
-  margin: 0 0 0.5rem;
-  color: var(--text);
+  margin: 0 0 0.75rem;
+  color: var(--on-dark);
   font-weight: 700;
 }
 
 .footer-grid p {
-  margin: 0.25rem 0;
+  margin: 0.35rem 0;
+}
+
+.footer-grid a {
+  color: var(--on-dark-muted);
+}
+
+.footer-grid a:hover {
+  color: var(--on-dark);
+}
+
+.footer-grid a[href*="line.me"] {
+  color: var(--accent-lime);
 }
 
 .footer-links {
@@ -462,14 +650,35 @@ a:hover {
 }
 
 .footer-links li {
-  margin: 0.25rem 0;
+  margin: 0.35rem 0;
 }
 
 .footer-bottom {
-  margin-block-start: 1.5rem;
-  padding-block-start: 1rem;
-  border-top: 1px solid var(--border);
-  font-size: 0.85rem;
+  margin-block-start: 2rem;
+  padding-block-start: 1.25rem;
+  border-top: 1px solid #1f2937;
+  font-size: 0.875rem;
+  color: var(--on-dark-muted);
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .hero h1,
+  .page-head h1,
+  .article-head h1 {
+    letter-spacing: -0.6px;
+  }
+
+  .prose {
+    font-size: 1.0625rem;
+  }
+
+  .article-cta {
+    padding: 2rem 1.25rem;
+  }
 }
 
 @media print {
@@ -480,9 +689,5 @@ a:hover {
   }
   body {
     background: #fff;
-  }
-  .article-shell {
-    border: 0;
-    padding: 0;
   }
 }
