@@ -63,6 +63,6 @@ categories: ["菱形網指南"]
 - LINE：SQ0968999809
 - 電話：08-7781165
 - 地址：屏東縣內埔鄉豐田村信東路102號
-- 官網：https://www.hongsing.com.tw/index.html
-- 產品：https://www.hongsing.com.tw/product.html
-- 工程實績：https://www.hongsing.com.tw/case.html
+- 官網：[上慶企業社官網首頁](https://www.hongsing.com.tw/index.html)
+- 產品：[產品總覽](https://www.hongsing.com.tw/product.html)
+- 工程實績：[工程實績案例](https://www.hongsing.com.tw/case.html)
