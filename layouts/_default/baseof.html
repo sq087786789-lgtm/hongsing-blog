@@ -61,14 +61,14 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="{{ "/" | relURL }}">
+      <a class="brand" href="{{ "" | relURL }}">
         <span class="brand-name">{{ .Site.Params.companyShort }}</span>
         <span class="brand-sub">菱形網指南</span>
       </a>
       <nav aria-label="主導覽列">
         <ul class="nav-list">
-          <li><a href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>首頁</a></li>
-          <li><a href="{{ "/posts/" | relURL }}"{{ if eq .Section "posts" }} aria-current="page"{{ end }}>全部文章</a></li>
+          <li><a href="{{ "" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>首頁</a></li>
+          <li><a href="{{ "posts/" | relURL }}"{{ if eq .Section "posts" }} aria-current="page"{{ end }}>全部文章</a></li>
           <li><a href="{{ .Site.Params.mainProductsUrl }}">產品總覽</a></li>
           <li><a href="{{ .Site.Params.mainCaseUrl }}">工程實績</a></li>
           <li><a class="nav-cta" href="{{ .Site.Params.lineUrl }}" target="_blank" rel="noopener noreferrer">LINE 免費估價</a></li>
