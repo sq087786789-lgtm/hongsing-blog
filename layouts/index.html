@@ -5,14 +5,14 @@
   <p class="hero-lead">{{ .Description | default .Site.Params.description }}</p>
   <div class="hero-actions">
     <a class="btn btn-primary" href="{{ .Site.Params.lineUrl }}" target="_blank" rel="noopener noreferrer">加 LINE 免費估價（{{ .Site.Params.lineId }}）</a>
-    <a class="btn btn-secondary" href="{{ "/posts/" | relURL }}">看全部選購文章</a>
+    <a class="btn btn-secondary" href="{{ "posts/" | relURL }}">看全部選購文章</a>
   </div>
 </section>
 
 <section class="section" aria-labelledby="latest-posts-heading">
   <div class="section-head">
     <h2 id="latest-posts-heading">最新指南文章</h2>
-    <a href="{{ "/posts/" | relURL }}">全部文章 &rarr;</a>
+    <a href="{{ "posts/" | relURL }}">全部文章 &rarr;</a>
   </div>
   <div class="card-grid">
     {{ range where .Site.RegularPages "Section" "posts" }}
