@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://blog.hongsing.com.tw/sitemap.xml
+Sitemap: https://sq087786789-lgtm.github.io/hongsing-blog/sitemap.xml
