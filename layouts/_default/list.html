@@ -1,0 +1,17 @@
+{{ define "main" }}
+<header class="page-head">
+  <h1>{{ .Title }}</h1>
+  {{ with .Description }}<p class="page-lead">{{ . }}</p>{{ end }}
+</header>
+
+<div class="card-grid">
+  {{ range .Pages }}
+  <article class="card">
+    <p class="card-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></p>
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    <p>{{ .Description }}</p>
+    <a class="card-link" href="{{ .RelPermalink }}">閱讀文章 &rarr;</a>
+  </article>
+  {{ end }}
+</div>
+{{ end }}

@@ -1,0 +1,50 @@
+{{ define "main" }}
+<section class="hero">
+  <p class="hero-kicker">{{ .Site.Params.foundedROC }}成立・自營兩座工廠・全台與外島配送</p>
+  <h1>40 年菱形網製造廠寫的挑選指南</h1>
+  <p class="hero-lead">{{ .Description | default .Site.Params.description }}</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="{{ .Site.Params.lineUrl }}" target="_blank" rel="noopener noreferrer">加 LINE 免費估價（{{ .Site.Params.lineId }}）</a>
+    <a class="btn btn-secondary" href="{{ "/posts/" | relURL }}">看全部選購文章</a>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="latest-posts-heading">
+  <div class="section-head">
+    <h2 id="latest-posts-heading">最新指南文章</h2>
+    <a href="{{ "/posts/" | relURL }}">全部文章 &rarr;</a>
+  </div>
+  <div class="card-grid">
+    {{ range where .Site.RegularPages "Section" "posts" }}
+    <article class="card">
+      <p class="card-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></p>
+      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+      <p>{{ .Description }}</p>
+      <a class="card-link" href="{{ .RelPermalink }}">閱讀完整指南 &rarr;</a>
+    </article>
+    {{ end }}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="main-products-heading">
+  <h2 id="main-products-heading">上慶主力產品與實績（官方網站）</h2>
+  <div class="card-grid">
+    <article class="card">
+      <h3><a href="{{ .Site.Params.galvanizedUrl }}">鍍鋅菱形網</a></h3>
+      <p>農地、果園、工廠與大範圍圍籬首選，提供高／低鍍鋅規格與客製高度。</p>
+    </article>
+    <article class="card">
+      <h3><a href="{{ .Site.Params.pvcUrl }}">PVC 菱形鐵絲網</a></h3>
+      <p>鍍鋅線材外包 PVC，防水耐候、常見於球場、校園與景觀圍籬。</p>
+    </article>
+    <article class="card">
+      <h3><a href="{{ .Site.Params.colorUrl }}">彩色菱形網</a></h3>
+      <p>粉體塗裝烤漆處理，多款色卡可選，兼顧園區與社區環境美觀。</p>
+    </article>
+    <article class="card">
+      <h3><a href="{{ .Site.Params.stainlessUrl }}">白鐵菱形網（SUS304）</a></h3>
+      <p>高耐蝕不鏽鋼線材編織，專為海邊高鹽分與高濕度腐蝕環境設計。</p>
+    </article>
+  </div>
+</section>
+{{ end }}

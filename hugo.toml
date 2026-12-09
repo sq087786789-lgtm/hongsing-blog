@@ -1,0 +1,41 @@
+baseURL = "https://blog.hongsing.com.tw/"
+languageCode = "zh-Hant-TW"
+defaultContentLanguage = "zh-hant-tw"
+title = "上慶企業社 菱形網指南"
+hasCJKLanguage = true
+disableKinds = ["taxonomy", "term"]
+enableRobotsTXT = false
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = false
+
+[params]
+  companyName = "上慶企業社 S.Q Manufacturers Co."
+  companyShort = "上慶企業社"
+  foundedYear = "1983"
+  foundedROC = "民國 72 年"
+  description = "上慶企業社民國 72 年成立，40 多年專業鋼絲網製造廠，自營兩座工廠直營生產鍍鋅菱形網、PVC 菱形網、彩色菱形網、白鐵菱形網與點焊鋼絲網，全台與外島配送，提供免費估價諮詢。"
+  address = "屏東縣內埔鄉豐田村信東路102號"
+  addressLocality = "內埔鄉"
+  addressRegion = "屏東縣"
+  postalCode = "91250"
+  streetAddress = "豐田村信東路102號"
+  phoneMain = "08-778-6789"
+  phoneAlt = "08-778-1165"
+  fax = "08-778-9797"
+  contacts = "翁子馨 0968-999-809｜廖政宇 0953-356-583"
+  email = "sq087786789@gmail.com"
+  lineId = "SQ0968999809"
+  lineUrl = "https://line.me/ti/p/ZBE-XyvgT6"
+  businessHours = "週一至週五 08:00–17:00"
+  openingHoursSchema = "Mo,Tu,We,Th,Fr 08:00-17:00"
+  mainSiteUrl = "https://www.hongsing.com.tw/index.html"
+  mainProductsUrl = "https://www.hongsing.com.tw/product.html"
+  mainCaseUrl = "https://www.hongsing.com.tw/case.html"
+  mainContactUrl = "https://www.hongsing.com.tw/contact.html"
+  galvanizedUrl = "https://www.hongsing.com.tw/product-detail-21465.html"
+  pvcUrl = "https://www.hongsing.com.tw/product-detail-21471.html"
+  colorUrl = "https://www.hongsing.com.tw/product-detail-346765.html"
+  stainlessUrl = "https://www.hongsing.com.tw/product-detail-21470.html"

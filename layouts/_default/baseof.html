@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}｜{{ .Site.Title }}{{ end }}</title>
+  {{- $desc := .Description | default .Site.Params.description -}}
+  <meta name="description" content="{{ $desc }}">
+  {{- with .Params.keywords -}}
+  <meta name="keywords" content="{{ delimit . ", " }}">
+  {{- end -}}
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="{{ .Site.Title }}">
+  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+  <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}｜{{ .Site.Title }}{{ end }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  {{- with .OutputFormats.Get "RSS" }}
+  <link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}" href="{{ .Permalink }}">
+  {{- end }}
+  <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+  {{- $orgSchema := dict
+    "@context" "https://schema.org"
+    "@type" "LocalBusiness"
+    "@id" "https://www.hongsing.com.tw#organization"
+    "name" .Site.Params.companyName
+    "url" "https://www.hongsing.com.tw/index.html"
+    "telephone" .Site.Params.phoneMain
+    "email" .Site.Params.email
+    "description" .Site.Params.description
+    "openingHours" (slice .Site.Params.openingHoursSchema)
+    "address" (dict
+      "@type" "PostalAddress"
+      "postalCode" .Site.Params.postalCode
+      "addressRegion" .Site.Params.addressRegion
+      "addressLocality" .Site.Params.addressLocality
+      "streetAddress" .Site.Params.streetAddress
+      "addressCountry" "TW"
+    )
+    "sameAs" (slice .Site.Params.lineUrl)
+  -}}
+  <script type="application/ld+json">{{ $orgSchema | jsonify | safeJS }}</script>
+  {{- if and .IsPage (eq .Section "posts") -}}
+  {{- $articleSchema := dict
+    "@context" "https://schema.org"
+    "@type" "Article"
+    "headline" .Title
+    "description" $desc
+    "datePublished" (.Date.Format "2006-01-02")
+    "dateModified" (.Lastmod.Format "2006-01-02")
+    "mainEntityOfPage" .Permalink
+    "author" (dict "@type" "Organization" "name" .Site.Params.companyName "url" "https://www.hongsing.com.tw/index.html")
+    "publisher" (dict "@type" "Organization" "name" .Site.Params.companyName "url" "https://www.hongsing.com.tw/index.html")
+  -}}
+  <script type="application/ld+json">{{ $articleSchema | jsonify | safeJS }}</script>
+  {{- end -}}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ "/" | relURL }}">
+        <span class="brand-name">{{ .Site.Params.companyShort }}</span>
+        <span class="brand-sub">菱形網指南</span>
+      </a>
+      <nav aria-label="主導覽列">
+        <ul class="nav-list">
+          <li><a href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>首頁</a></li>
+          <li><a href="{{ "/posts/" | relURL }}"{{ if eq .Section "posts" }} aria-current="page"{{ end }}>全部文章</a></li>
+          <li><a href="{{ .Site.Params.mainProductsUrl }}">產品總覽</a></li>
+          <li><a href="{{ .Site.Params.mainCaseUrl }}">工程實績</a></li>
+          <li><a class="nav-cta" href="{{ .Site.Params.lineUrl }}" target="_blank" rel="noopener noreferrer">LINE 免費估價</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-content">
+    {{ block "main" . }}{{ end }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-title">{{ .Site.Params.companyName }}</p>
+        <p>{{ .Site.Params.foundedROC }}成立・自營兩座製網工廠・全台與外島配送</p>
+        <p>地址：{{ .Site.Params.address }}</p>
+        <p>營業時間：{{ .Site.Params.businessHours }}</p>
+      </div>
+      <div>
+        <p class="footer-title">聯絡與免費估價</p>
+        <p>電話：{{ .Site.Params.phoneMain }} ／ {{ .Site.Params.phoneAlt }}｜傳真：{{ .Site.Params.fax }}</p>
+        <p>窗口：{{ .Site.Params.contacts }}</p>
+        <p>LINE ID：{{ .Site.Params.lineId }}（<a href="{{ .Site.Params.lineUrl }}" target="_blank" rel="noopener noreferrer">加 LINE 詢價</a>）</p>
+      </div>
+      <div>
+        <p class="footer-title">上慶企業社官方網站</p>
+        <ul class="footer-links">
+          <li><a href="{{ .Site.Params.mainSiteUrl }}">上慶企業社官網首頁</a></li>
+          <li><a href="{{ .Site.Params.galvanizedUrl }}">鍍鋅菱形網規格</a></li>
+          <li><a href="{{ .Site.Params.pvcUrl }}">PVC 菱形鐵絲網</a></li>
+          <li><a href="{{ .Site.Params.stainlessUrl }}">白鐵菱形網（304不鏽鋼）</a></li>
+          <li><a href="{{ .Site.Params.mainContactUrl }}">線上聯絡與報價</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; {{ now.Format "2006" }} {{ .Site.Params.companyName }}</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var tables = document.querySelectorAll('.prose table');
+      for (var i = 0; i < tables.length; i++) {
+        var table = tables[i];
+        if (table.parentElement && table.parentElement.classList.contains('table-wrapper')) continue;
+        var headers = [];
+        var ths = table.querySelectorAll('thead th');
+        for (var h = 0; h < ths.length; h++) {
+          headers.push((ths[h].textContent || '').trim());
+        }
+        var rows = table.querySelectorAll('tbody tr');
+        for (var r = 0; r < rows.length; r++) {
+          var cells = rows[r].querySelectorAll('td, th');
+          for (var c = 0; c < cells.length; c++) {
+            if (headers[c]) cells[c].setAttribute('data-label', headers[c]);
+          }
+        }
+        var wrapper = document.createElement('div');
+        wrapper.className = 'table-wrapper';
+        wrapper.setAttribute('tabindex', '0');
+        wrapper.setAttribute('role', 'region');
+        wrapper.setAttribute('aria-label', '規格資料對照表');
+        table.parentNode.insertBefore(wrapper, table);
+        wrapper.appendChild(table);
+      }
+    })();
+  </script>
+</body>
+</html>
