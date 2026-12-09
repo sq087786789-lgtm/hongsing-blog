@@ -1,40 +1,28 @@
-/* 上慶企業社 菱形網指南 — Ghost 風格
- * 依據 VoltAgent/awesome-design-md 的 Ghost DESIGN.md（第三方分析，非 Ghost 官方）
- * 白底、粗黑 Inter 標題、黑色 6px 按鈕、單一螢光綠點綴（只用在結尾 CTA）
- * 中文字體仍以 Noto Sans TC 為主，Inter 負責拉丁字母與數字
+/* 上慶企業社 菱形網指南 — Palantir 風格
+ * 依據 VoltAgent/awesome-design-md 的 Palantir DESIGN.md（第三方分析，非 Palantir 官方）
+ * 白底、近黑墨色、單一深綠點綴（只做 8px 圓點標記）、小圓角、無陰影、等寬小字標籤
+ * Alliance 字體為 Palantir 專屬，依 DESIGN.md 建議以 Inter 替代；中文以 Noto Sans TC 為主
+ * 中文不套用英文的負字距與 800 超粗，標題維持 400 輕量編輯感
  */
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap");
 
 :root {
   --canvas: #ffffff;
-  --primary: #15171a;
-  --ink: #000000;
-  --ink-hero: #112220;
-  --ink-strong: #111827;
-  --body-slate: #334155;
-  --body-grey: #374151;
-  --ink-muted: #64748b;
-  --ink-soft: #6b7280;
-  --muted-grey: #9ca3af;
+  --canvas-soft: #f7f7f7;
+  --ink: #1e2124;
+  --ink-soft: #1e1f2b;
+  --surface-dark: #1e2124;
+  --accent: #2b5945;
+  --graphite: #767676;
+  --silver: #aaaaaa;
+  --hairline: #aaaaaa;
+  --hairline-soft: #f7f7f7;
   --on-dark: #ffffff;
-  --on-dark-muted: #94a3b8;
-  --on-dark-soft: #cbd5e1;
-  --accent-lime: #d1ff19;
-  --lime-deep: #1a2e05;
-  --lime-soft: #bef264;
-  --surface-navy: #0f172a;
-  --surface-slate: #e2e8f0;
-  --canvas-soft: #f1f5f9;
-  --surface-grey: #f3f4f6;
-  --surface-code: #f0f6f9;
-  --hairline: #e5e7eb;
-  --control-line: #d1d5db;
-  --code-line: #e1eaef;
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 16px;
-  --radius-full: 9999px;
-  --max-width: 1200px;
+  --on-dark-muted: #aaaaaa;
+  --radius-xxs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --max-width: 1480px;
   --text-width: 800px;
 }
 
@@ -53,23 +41,24 @@ body {
   margin: 0;
   font-family: "Inter", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif;
   font-size: 16px;
-  line-height: 1.7;
-  color: var(--body-grey);
+  font-weight: 400;
+  line-height: 1.43;
+  color: var(--ink);
   background: var(--canvas);
 }
 
 a {
-  color: var(--ink-strong);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+a:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-a:hover {
-  color: var(--ink);
-}
-
 :focus-visible {
-  outline: 3px solid var(--ink);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
 
@@ -77,7 +66,7 @@ a:hover {
   position: absolute;
   inset-inline-start: 1rem;
   inset-block-start: -4rem;
-  background: var(--primary);
+  background: var(--ink);
   color: #fff;
   padding: 0.5rem 1rem;
   border-radius: var(--radius-sm);
@@ -90,14 +79,14 @@ a:hover {
 }
 
 .container {
-  width: min(100% - 3rem, var(--max-width));
+  width: min(100% - 2.5rem, var(--max-width));
   margin-inline: auto;
 }
 
-/* ---- 頂部導覽：94px 白色橫條，黑色 CTA ---- */
+/* ---- 導覽列：64px 白底，無框線 ---- */
 .site-header {
   background: var(--canvas);
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline-soft);
 }
 
 .header-inner {
@@ -106,8 +95,8 @@ a:hover {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem 1.5rem;
-  padding-block: 1.25rem;
-  min-height: 72px;
+  min-height: 64px;
+  padding-block: 0.75rem;
 }
 
 .brand {
@@ -118,16 +107,24 @@ a:hover {
   color: var(--ink);
 }
 
+.brand::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--accent);
+  align-self: center;
+}
+
 .brand-name {
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: 0;
+  font-size: 1rem;
+  font-weight: 400;
 }
 
 .brand-sub {
-  font-size: 0.95rem;
-  color: var(--ink-muted);
-  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--graphite);
+  font-weight: 400;
 }
 
 .nav-list {
@@ -143,99 +140,91 @@ a:hover {
 .nav-list a {
   text-decoration: none;
   color: var(--ink);
-  font-size: 0.9375rem;
-  font-weight: 500;
-  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  font-weight: 400;
+  padding: 0.375rem 0.75rem;
   border-radius: var(--radius-sm);
 }
 
 .nav-list a:hover {
-  background: var(--surface-grey);
+  background: var(--canvas-soft);
+  text-decoration: none;
 }
 
 .nav-list a[aria-current="page"] {
-  color: var(--ink);
-  font-weight: 700;
-  box-shadow: inset 0 -2px 0 var(--ink);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--accent);
   border-radius: 0;
 }
 
 .nav-list a.nav-cta {
-  background: var(--primary);
+  background: var(--ink);
   color: var(--on-dark);
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 600;
-  padding: 0.5rem 1rem;
-  height: 39px;
+  letter-spacing: 0.16px;
+  padding: 0.875rem 1.2rem;
+  min-height: 48px;
   display: inline-flex;
   align-items: center;
-  box-shadow: 0 0 1px rgba(0, 0, 0, 0.1), 0 2px 6px rgba(0, 0, 0, 0.03);
+  border-radius: var(--radius-sm);
 }
 
 .nav-list a.nav-cta:hover {
-  background: var(--ink);
+  background: var(--ink-soft);
+  text-decoration: none;
 }
 
 .main-content {
   padding-block: 2.5rem 3rem;
+  counter-reset: section;
 }
 
-/* ---- Hero：白底、大標題、小寫大寫眉題 ---- */
+/* ---- Hero：白底、大字宣言、輕量 400 字重 ---- */
 .hero {
-  position: relative;
-  overflow: hidden;
-  padding-block: 2.5rem 3rem;
+  padding-block: 4.5rem 3.5rem;
   margin-block-end: 1rem;
 }
 
-.hero::after {
-  content: "";
-  position: absolute;
-  inset-block: 0;
-  inset-inline-end: -2rem;
-  width: 34%;
-  background-image:
-    linear-gradient(45deg, transparent 46%, rgba(21, 23, 26, 0.07) 46%, rgba(21, 23, 26, 0.07) 54%, transparent 54%),
-    linear-gradient(-45deg, transparent 46%, rgba(21, 23, 26, 0.07) 46%, rgba(21, 23, 26, 0.07) 54%, transparent 54%);
-  background-size: 56px 56px;
-  pointer-events: none;
-}
-
-.hero-kicker,
-.hero h1,
-.hero-lead,
-.hero-actions {
-  position: relative;
-  z-index: 1;
-  max-width: 62%;
-}
-
 .hero-kicker {
-  margin: 0 0 1rem;
-  color: var(--ink-muted);
+  margin: 0 0 1.5rem;
+  color: var(--graphite);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
   font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 1.2px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.5px;
   text-transform: uppercase;
+}
+
+.hero-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-inline-end: 0.5rem;
+  border-radius: 9999px;
+  background: var(--accent);
+  vertical-align: 1px;
 }
 
 .hero h1,
 .page-head h1,
 .article-head h1 {
-  margin: 0 0 1rem;
-  color: var(--ink-hero);
-  font-weight: 700;
-  line-height: 1.35;
+  margin: 0 0 1.25rem;
+  color: var(--ink);
+  font-weight: 400;
+  line-height: 1.1;
   letter-spacing: 0;
-  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
 }
 
 .hero-lead,
 .page-lead {
   margin: 0;
-  color: var(--body-slate);
-  font-size: 1.25rem;
-  line-height: 1.8;
+  color: var(--graphite);
+  font-size: 1.125rem;
+  line-height: 1.6;
   max-width: 672px;
 }
 
@@ -243,50 +232,55 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-block-start: 1.75rem;
+  margin-block-start: 2rem;
 }
 
-/* ---- 按鈕：黑色 6px 日常按鈕 ---- */
+/* ---- 按鈕：近黑底 4px，48px 高 ---- */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 600;
-  line-height: 1.5;
-  padding: 0.5rem 1rem;
-  min-height: 39px;
+  letter-spacing: 0.16px;
+  line-height: 1.43;
+  padding: 0.875rem 1.2rem;
+  min-height: 48px;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
-  box-shadow: 0 0 1px rgba(0, 0, 0, 0.1), 0 2px 6px rgba(0, 0, 0, 0.03);
 }
 
 .btn-primary {
-  background: var(--primary);
-  color: var(--on-dark);
-}
-
-.btn-primary:hover {
   background: var(--ink);
   color: var(--on-dark);
 }
 
+.btn-primary:hover {
+  background: var(--ink-soft);
+  color: var(--on-dark);
+  text-decoration: none;
+}
+
 .btn-secondary {
   background: var(--canvas);
-  color: var(--ink-strong);
-  border-color: var(--control-line);
-  box-shadow: none;
+  color: var(--ink);
+  border-color: var(--hairline);
+  min-height: 40px;
+  padding: 0.75rem 1rem;
 }
 
 .btn-secondary:hover {
-  background: var(--surface-grey);
-  color: var(--ink);
+  background: var(--canvas-soft);
+  text-decoration: none;
 }
 
-/* ---- 區塊與卡片：白底、8px、細線、淺陰影 ---- */
+/* ---- 區塊：小數編號 + 1px 細線分隔 ---- */
 .section {
-  margin-block-start: 3rem;
+  margin-block-start: 4.5rem;
+  padding-block-start: 1.875rem;
+  border-top: 1px solid var(--hairline);
+  counter-increment: section;
 }
 
 .section-head {
@@ -294,14 +288,12 @@ a:hover {
   align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
-  margin-block-end: 1.5rem;
+  margin-block-end: 1.875rem;
 }
 
 .section-head a {
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--ink-muted);
-  text-decoration: none;
+  font-size: 1rem;
+  color: var(--graphite);
   white-space: nowrap;
 }
 
@@ -313,43 +305,49 @@ a:hover {
 .section h2 {
   margin: 0 0 1rem;
   color: var(--ink);
-  font-size: 1.75rem;
-  font-weight: 700;
-  line-height: 1.3;
+  font-size: 1.625rem;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+
+.section-head h2::before {
+  content: "/0" counter(section) "  ";
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.875rem;
+  color: var(--graphite);
   letter-spacing: 0;
 }
 
 .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.75rem;
+  gap: 1.5rem;
 }
 
+/* ---- 卡片：淺灰底、2px 角、無陰影無邊框 ---- */
 .card {
-  background: var(--canvas);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-md);
-  padding: 1.5rem;
+  background: var(--canvas-soft);
+  border-radius: var(--radius-xxs);
+  padding: 1.875rem;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  box-shadow: 0 0 1px rgba(0, 0, 0, 0.1), 0 2px 6px rgba(0, 0, 0, 0.03);
 }
 
 .card h2,
 .card h3 {
   margin: 0;
-  color: var(--ink-strong);
+  color: var(--ink);
   font-size: 1.25rem;
-  font-weight: 600;
-  line-height: 1.35;
+  font-weight: 400;
+  line-height: 1.1;
   letter-spacing: 0;
 }
 
 .card h2 a,
 .card h3 a {
-  text-decoration: none;
-  color: var(--ink-strong);
+  color: var(--ink);
 }
 
 .card h2 a:hover,
@@ -359,30 +357,39 @@ a:hover {
 
 .card p {
   margin: 0;
-  color: var(--ink-soft);
-  font-size: 0.9375rem;
-  line-height: 1.6;
+  color: var(--graphite);
+  font-size: 1rem;
+  line-height: 1.43;
 }
 
 .card-meta {
-  font-size: 0.8125rem;
-  color: var(--ink-muted);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.625rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--graphite);
 }
 
 .card-link {
   margin-block-start: auto;
-  padding-block-start: 0.5rem;
+  padding-block-start: 0.75rem;
   font-weight: 600;
-  font-size: 0.9375rem;
-  text-decoration: none;
-  color: var(--ink-strong);
-}
-
-.card-link:hover {
+  font-size: 1rem;
   color: var(--ink);
 }
 
-/* ---- 文章頁：672px 內文欄 ---- */
+.card-link::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-inline-end: 0.5rem;
+  border-radius: 9999px;
+  background: var(--accent);
+  vertical-align: 1px;
+}
+
+/* ---- 文章頁：800px 內文欄 ---- */
 .article-shell {
   max-width: var(--text-width);
   margin-inline: auto;
@@ -395,13 +402,15 @@ a:hover {
   list-style: none;
   margin: 0 0 1.5rem;
   padding: 0;
-  font-size: 0.875rem;
-  color: var(--ink-muted);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--graphite);
 }
 
 .breadcrumb a {
-  color: var(--ink-muted);
-  text-decoration: none;
+  color: var(--graphite);
 }
 
 .breadcrumb a:hover {
@@ -414,7 +423,7 @@ a:hover {
 }
 
 .article-head h1 {
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-size: clamp(2rem, 4vw, 3rem);
 }
 
 .article-meta {
@@ -422,32 +431,38 @@ a:hover {
   flex-wrap: wrap;
   gap: 0.5rem 1.25rem;
   margin: 0 0 2rem;
-  font-size: 0.875rem;
-  color: var(--ink-muted);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--graphite);
   border-bottom: 1px solid var(--hairline);
   padding-bottom: 1rem;
 }
 
 .prose {
   font-size: 1.0625rem;
-  line-height: 1.85;
-  color: var(--body-grey);
+  line-height: 1.75;
+  color: var(--ink);
 }
 
 .prose h2 {
   margin-block: 2.5rem 1rem;
   color: var(--ink);
   font-size: 1.625rem;
-  font-weight: 700;
-  line-height: 1.35;
+  font-weight: 400;
+  line-height: 1.15;
   letter-spacing: 0;
+  padding-block-start: 1.5rem;
+  border-top: 1px solid var(--hairline);
 }
 
 .prose h3 {
   margin-block: 2rem 0.75rem;
   color: var(--ink);
   font-size: 1.25rem;
-  font-weight: 600;
+  font-weight: 400;
+  line-height: 1.1;
 }
 
 .prose p,
@@ -466,32 +481,35 @@ a:hover {
 }
 
 .prose strong {
-  color: var(--ink-strong);
+  color: var(--ink);
   font-weight: 700;
 }
 
 .prose img {
   max-width: 100%;
   height: auto;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-sm);
 }
 
 .prose blockquote {
   margin: 2rem 0;
   padding: 0 0 0 1.25rem;
-  border-inline-start: 3px solid var(--hairline);
-  font-family: Georgia, "Noto Serif TC", serif;
-  font-size: 1.5rem;
-  line-height: 1.6;
+  border-inline-start: 1px solid var(--hairline);
+  font-size: 1.625rem;
+  line-height: 1.35;
   color: var(--ink);
+}
+
+.prose blockquote em {
+  font-style: italic;
 }
 
 .prose code {
   font-family: Menlo, ui-monospace, "SFMono-Regular", monospace;
   font-size: 0.9em;
-  background: var(--surface-code);
-  border: 1px solid var(--code-line);
-  border-radius: 5px;
+  background: var(--canvas-soft);
+  border: 1px solid var(--hairline-soft);
+  border-radius: var(--radius-sm);
   padding: 0.2em 0.4em;
 }
 
@@ -502,7 +520,7 @@ a:hover {
   container-type: inline-size;
   margin-block: 1.5rem;
   border: 1px solid var(--hairline);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-xxs);
   background: var(--canvas);
 }
 
@@ -528,7 +546,7 @@ a:hover {
 }
 
 .prose thead th {
-  background: var(--surface-grey);
+  background: var(--canvas-soft);
   font-weight: 700;
   color: var(--ink);
 }
@@ -563,67 +581,60 @@ a:hover {
 
   .table-wrapper td:first-child {
     font-weight: 700;
-    background: var(--surface-grey);
+    background: var(--canvas-soft);
   }
 
   .table-wrapper td:not(:first-child)::before {
     content: attr(data-label) "：";
     font-weight: 600;
-    color: var(--ink-muted);
+    color: var(--graphite);
   }
 }
 
-/* ---- 結尾 CTA：Ghost closer — 近黑底 + 螢光綠大按鈕 ---- */
+/* ---- 結尾 CTA：近黑底色塊 ---- */
 .article-cta {
   margin-block-start: 3rem;
-  padding: 2.5rem 2rem;
-  background: var(--primary);
+  padding: 2rem;
+  background: var(--surface-dark);
   color: var(--on-dark-muted);
-  border-radius: var(--radius-lg);
-  text-align: center;
+  border-radius: var(--radius-xxs);
 }
 
 .article-cta h2 {
   margin: 0 0 0.75rem;
   color: var(--on-dark);
-  font-size: 1.75rem;
-  font-weight: 700;
-  line-height: 1.3;
+  font-size: 1.875rem;
+  font-weight: 400;
+  line-height: 1.2;
   letter-spacing: 0;
+  border-top: 0;
+  padding-block-start: 0;
 }
 
 .article-cta p {
   margin: 0 auto 1.5rem;
   max-width: 56ch;
-  color: var(--on-dark-soft);
+  color: var(--on-dark-muted);
 }
 
 .article-cta .hero-actions {
-  justify-content: center;
   margin-block-start: 0;
 }
 
 .article-cta .btn-primary {
-  background: var(--accent-lime);
+  background: var(--on-dark);
   color: var(--ink);
-  font-size: 1.125rem;
-  font-weight: 600;
-  padding: 1rem 1.5rem;
-  min-height: 62px;
-  border-radius: var(--radius-md);
-  box-shadow: none;
 }
 
 .article-cta .btn-primary:hover {
-  background: var(--lime-soft);
+  background: var(--canvas-soft);
   color: var(--ink);
 }
 
 .article-cta .btn-secondary {
   background: transparent;
   color: var(--on-dark);
-  border-color: var(--on-dark-muted);
-  box-shadow: none;
+  border-color: rgba(255, 255, 255, 0.4);
 }
 
 .article-cta .btn-secondary:hover {
@@ -631,12 +642,13 @@ a:hover {
   color: var(--on-dark);
 }
 
-/* ---- 頁尾：近黑底、灰字連結、螢光綠 LINE 連結 ---- */
+/* ---- 頁尾：白底、石墨色等寬小字 ---- */
 .site-footer {
-  background: var(--primary);
-  color: var(--on-dark-muted);
-  padding-block: 2.5rem 1.5rem;
-  font-size: 0.9375rem;
+  background: var(--canvas);
+  color: var(--graphite);
+  border-top: 1px solid var(--hairline);
+  padding-block: 4.5rem 2rem;
+  font-size: 0.875rem;
 }
 
 .footer-grid {
@@ -647,8 +659,8 @@ a:hover {
 
 .footer-title {
   margin: 0 0 0.75rem;
-  color: var(--on-dark);
-  font-weight: 700;
+  color: var(--ink);
+  font-weight: 400;
 }
 
 .footer-grid p {
@@ -656,15 +668,22 @@ a:hover {
 }
 
 .footer-grid a {
-  color: var(--on-dark-muted);
+  color: var(--graphite);
 }
 
 .footer-grid a:hover {
-  color: var(--on-dark);
+  color: var(--ink);
 }
 
-.footer-grid a[href*="line.me"] {
-  color: var(--accent-lime);
+.footer-grid a[href*="line.me"]::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-inline-end: 0.4rem;
+  border-radius: 9999px;
+  background: var(--accent);
+  vertical-align: 1px;
 }
 
 .footer-links {
@@ -678,11 +697,14 @@ a:hover {
 }
 
 .footer-bottom {
-  margin-block-start: 1.5rem;
+  margin-block-start: 2.5rem;
   padding-block-start: 1rem;
-  border-top: 1px solid #1f2937;
-  font-size: 0.875rem;
-  color: var(--on-dark-muted);
+  border-top: 1px solid var(--hairline);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.625rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--graphite);
 }
 
 .footer-bottom p {
@@ -690,33 +712,22 @@ a:hover {
 }
 
 @media (max-width: 768px) {
-  .hero::after {
-    display: none;
+  .hero {
+    padding-block: 3rem 2.5rem;
   }
 
-  .hero-kicker,
   .hero h1,
-  .hero-lead,
-  .hero-actions {
-    max-width: none;
+  .page-head h1,
+  .article-head h1 {
+    letter-spacing: 0;
   }
 
   .footer-grid {
     grid-template-columns: 1fr;
   }
 
-  .hero h1,
-  .page-head h1,
-  .article-head h1 {
-    letter-spacing: -0.6px;
-  }
-
-  .prose {
-    font-size: 1.0625rem;
-  }
-
   .article-cta {
-    padding: 2rem 1.25rem;
+    padding: 1.5rem 1.25rem;
   }
 }
 
