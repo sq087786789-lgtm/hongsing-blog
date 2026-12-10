@@ -1,15 +1,15 @@
 # HANDOFF — hongsing-blog（給下一個 AI 繼續做）
 
 > 給接手的 AI：這份檔案是唯一正確的現況說明。先讀完它、再讀 `README.md` 和 `AGENTS.md`，不要只看 GitHub repo 就以為骨架已經齊了。
-> 最後更新：2026-12-09 16:40（台北時間）
+> 最後更新：2026-12-10 10:15（台北時間）
 > 業主：Raj，上慶企業社 S.Q Manufacturers Co.（原鴻興製網）
-> 目的：做一個自家部落格，搶「菱形網報價」「菱形網規格」「菱形網怎麼挑」這類通用關鍵字，帶來 LINE / 免費估價詢問。
+> 目的：做一個自家部落格，搶「菱形網報價」「菱形網規格」「菱形網怎麼挑」這類通用關鍵字，帶來 LINE / 免費估價詢問，並作為未來整合上慶官網與 GEO 知識庫的母版。
 
 ## 0. 一句話現況（先看這段）
 
-- 部落格本機位置 `E:\GPT\hongsing-blog` 全數 **19 個檔案已補齊**，並於 Windows 本機實測 `hugo --gc --minify --baseURL https://blog.hongsing.com.tw/` 建置與輸出驗證通過。
-- 本次已改用本機 `git`（帳號 `sq087786789-lgtm`）準備一次將缺的 10 個檔案與新版 `HANDOFF.md` 推上 `main` 分支。
-- 尚未上線的步驟為：GitHub Repo Settings → Pages 啟用、DNS 加 CNAME 指向 `sq087786789-lgtm.github.io`、實際開 `https://blog.hongsing.com.tw/` 驗收，以及後續文章 TODO 核對。
+- 2026-12-10 已完成重新設計並推送至 `origin/main`：參考 `VoltAgent/awesome-design-md` 的 `Claude` 溫潤米紙職人編輯風（`#faf9f5` 暖米紙底、`#efe9de` 燕麥卡、`#181715` 深碳墨檔案卡、`#cc785c` 陶土赤褐 CTA、`Noto Serif TC` 標題），並補齊 `DESIGN.md`、`static/llms.txt` 與文章頁 `FAQPage` JSON-LD 作為未來官網整合與 GEO 基礎；已完成本機 Hugo 建置、JSON-LD 驗證與桌機／手機瀏覽器截圖驗收。
+- 部落格本機位置 `E:\GPT\hongsing-blog` 已與遠端 `origin/main` 同步並發佈至 GitHub Pages（`https://sq087786789-lgtm.github.io/hongsing-blog/`）。
+- 正式網域與託管規劃：目前暫放 GitHub Pages 測試，未來整合正式官網＋部落格＋GEO 時建議採「GitHub 私有倉庫 ＋ Cloudflare Pages（免費商用、無上限靜態流量、支援 `_redirects` 301 永久轉址與 Functions 擴充）」。
 
 ## 1. 這個專案是什麼
 

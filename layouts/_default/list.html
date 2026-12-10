@@ -1,17 +1,69 @@
 {{ define "main" }}
-<header class="page-head">
-  <h1>{{ .Title }}</h1>
-  {{ with .Description }}<p class="page-lead">{{ . }}</p>{{ end }}
-</header>
+<section class="band band-canvas">
+  <div class="container">
+    <header class="page-head">
+      <p class="section-eyebrow">選購百科 / ALL GUIDES</p>
+      <h1>{{ .Title }}</h1>
+      {{ with .Description }}<p class="page-lead">{{ . }}</p>{{ end }}
+    </header>
 
-<div class="card-grid">
-  {{ range .Pages }}
-  <article class="card">
-    <p class="card-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></p>
-    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-    <p>{{ .Description }}</p>
-    <a class="card-link" href="{{ .RelPermalink }}">閱讀文章 &rarr;</a>
-  </article>
-  {{ end }}
-</div>
+    {{- if le (len .Pages) 2 -}}
+    <div class="spotlight-stack">
+      {{- range .Pages }}
+      <article class="spotlight-card">
+        <div class="spotlight-main">
+          <div class="spotlight-meta">
+            <span class="badge-coral">指南文章</span>
+            <time class="meta-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+            <span class="meta-read">閱讀約 {{ .ReadingTime }} 分鐘</span>
+          </div>
+          <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+          <p class="spotlight-desc">{{ .Description }}</p>
+          <div class="spotlight-actions">
+            <a class="btn btn-primary" href="{{ .RelPermalink }}">閱讀文章 &rarr;</a>
+          </div>
+        </div>
+        <div class="spotlight-aside">
+          <p class="aside-label">文章主題標籤</p>
+          {{- with .Params.keywords }}
+          <div class="tag-row">
+            {{- range . }}
+            <span class="badge-pill">{{ . }}</span>
+            {{- end }}
+          </div>
+          {{- end }}
+        </div>
+      </article>
+      {{- end }}
+    </div>
+    {{- else -}}
+    <div class="card-grid">
+      {{- range .Pages }}
+      <article class="card">
+        <p class="card-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></p>
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        <p>{{ .Description }}</p>
+        <a class="card-link" href="{{ .RelPermalink }}">閱讀文章 &rarr;</a>
+      </article>
+      {{- end }}
+    </div>
+    {{- end -}}
+  </div>
+</section>
+
+<section class="band band-cta" aria-label="免費估價諮詢">
+  <div class="container">
+    <div class="cta-band-coral">
+      <div class="cta-band-copy">
+        <p class="cta-eyebrow">免費諮詢・材料批發・現場丈量</p>
+        <h2>需要依場地狀況估算用料或施工嗎？</h2>
+        <p>加 LINE（ID：<strong>{{ .Site.Params.lineId }}</strong>）傳送現場照片與大概尺寸，工廠窗口直接回覆。</p>
+      </div>
+      <div class="cta-band-actions">
+        <a class="btn btn-cream" href="{{ .Site.Params.lineUrl }}" target="_blank" rel="noopener noreferrer">加 LINE 免費估價</a>
+        <a class="btn btn-outline-light" href="{{ .Site.Params.mainProductsUrl }}">回官網看產品總覽</a>
+      </div>
+    </div>
+  </div>
+</section>
 {{ end }}

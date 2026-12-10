@@ -19,6 +19,9 @@
   {{- with .OutputFormats.Get "RSS" }}
   <link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}" href="{{ .Permalink }}">
   {{- end }}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
   {{- $orgSchema := dict
     "@context" "https://schema.org"
@@ -26,9 +29,12 @@
     "@id" "https://www.hongsing.com.tw#organization"
     "name" .Site.Params.companyName
     "url" "https://www.hongsing.com.tw/index.html"
+    "foundingDate" .Site.Params.foundedYear
     "telephone" .Site.Params.phoneMain
     "email" .Site.Params.email
     "description" .Site.Params.description
+    "areaServed" "TW"
+    "knowsAbout" (slice "鍍鋅菱形網" "PVC菱形網" "彩色菱形網" "白鐵菱形網" "點焊鋼絲網" "圍籬工程")
     "openingHours" (slice .Site.Params.openingHoursSchema)
     "address" (dict
       "@type" "PostalAddress"
@@ -55,61 +61,173 @@
   -}}
   <script type="application/ld+json">{{ $articleSchema | jsonify | safeJS }}</script>
   {{- end -}}
+  {{- with .Params.faqs -}}
+  {{- $entities := slice -}}
+  {{- range . -}}
+    {{- $item := dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" .a) -}}
+    {{- $entities = $entities | append $item -}}
+  {{- end -}}
+  {{- $faqSchema := dict "@context" "https://schema.org" "@type" "FAQPage" "mainEntity" $entities -}}
+  <script type="application/ld+json">{{ $faqSchema | jsonify | safeJS }}</script>
+  {{- end -}}
 </head>
 <body>
   <a class="skip-link" href="#main-content">跳至主要內容</a>
 
-  <header class="site-header">
-    <div class="container header-inner">
+  <header class="site-header" id="site-header">
+    <div class="container header-inner" id="header-inner">
       <a class="brand" href="{{ "" | relURL }}">
-        <span class="brand-name">{{ .Site.Params.companyShort }}</span>
-        <span class="brand-sub">菱形網指南</span>
+        <svg class="brand-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="25" height="25" rx="5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M14 4L24 14L14 24L4 14L14 4Z" stroke="#cc785c" stroke-width="1.6"/>
+          <path d="M9 9L19 19M19 9L9 19" stroke="currentColor" stroke-width="1.25" stroke-opacity="0.72"/>
+          <circle cx="14" cy="14" r="2" fill="#cc785c"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">{{ .Site.Params.companyShort }}</span>
+          <span class="brand-sub">菱形網指南</span>
+        </span>
       </a>
-      <nav aria-label="主導覽列">
-        <ul class="nav-list">
+
+      <nav class="site-nav" aria-label="主導覽列">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M2.5 5H15.5M2.5 9H15.5M2.5 13H15.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span>選單</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
           <li><a href="{{ "" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>首頁</a></li>
           <li><a href="{{ "posts/" | relURL }}"{{ if eq .Section "posts" }} aria-current="page"{{ end }}>全部文章</a></li>
           <li><a href="{{ .Site.Params.mainProductsUrl }}">產品總覽</a></li>
           <li><a href="{{ .Site.Params.mainCaseUrl }}">工程實績</a></li>
-          <li><a class="nav-cta" href="{{ .Site.Params.lineUrl }}" target="_blank" rel="noopener noreferrer">LINE 免費估價</a></li>
+          <li class="menu-cta-item"><a class="nav-cta" href="{{ .Site.Params.lineUrl }}" target="_blank" rel="noopener noreferrer">LINE 免費估價</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <main id="main-content" class="container main-content">
+  <script>
+    (function () {
+      if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
+        var s = document.createElement("script");
+        s.src = "https://unpkg.com/@oddbird/popover-polyfill@0.4.2/dist/popover.min.js";
+        s.async = true;
+        document.head.appendChild(s);
+      }
+
+      var header = document.getElementById("site-header");
+      var inner = document.getElementById("header-inner");
+      var menu = document.getElementById("site-menu");
+      if (!header || !inner || !menu) return;
+
+      var lastCollapsedWidth = 0;
+
+      function updateNavLayout() {
+        var wasWide = header.classList.contains("is-wide");
+        if (!wasWide && lastCollapsedWidth > 0 && header.clientWidth <= lastCollapsedWidth) {
+          return;
+        }
+
+        var wasOpen = false;
+        try {
+          wasOpen = !wasWide && menu.matches(":popover-open");
+        } catch (e) {}
+
+        header.classList.add("is-measuring");
+        header.classList.add("is-wide");
+        menu.removeAttribute("popover");
+
+        var fits = inner.scrollWidth <= inner.clientWidth;
+
+        if (fits) {
+          header.classList.add("is-wide");
+          menu.removeAttribute("popover");
+          lastCollapsedWidth = 0;
+        } else {
+          header.classList.remove("is-wide");
+          menu.setAttribute("popover", "auto");
+          lastCollapsedWidth = header.clientWidth;
+          if (wasOpen && typeof menu.showPopover === "function") {
+            try { menu.showPopover(); } catch (e) {}
+          }
+        }
+
+        requestAnimationFrame(function () {
+          header.classList.remove("is-measuring");
+        });
+      }
+
+      updateNavLayout();
+
+      if (typeof ResizeObserver === "function") {
+        var ro = new ResizeObserver(function () {
+          updateNavLayout();
+        });
+        ro.observe(header);
+        ro.observe(menu);
+      } else {
+        window.addEventListener("resize", updateNavLayout);
+      }
+    })();
+  </script>
+
+  <main id="main-content" class="main-content">
     {{ block "main" . }}{{ end }}
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <p class="footer-title">{{ .Site.Params.companyName }}</p>
-        <p>{{ .Site.Params.foundedROC }}成立・自營兩座製網工廠・全台與外島配送</p>
-        <p>地址：{{ .Site.Params.address }}</p>
-        <p>營業時間：{{ .Site.Params.businessHours }}</p>
+    <div class="container">
+      <div class="footer-brand-bar">
+        <a class="footer-brand" href="{{ "" | relURL }}">
+          <svg class="brand-mark" width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="25" height="25" rx="5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M14 4L24 14L14 24L4 14L14 4Z" stroke="#cc785c" stroke-width="1.6"/>
+            <circle cx="14" cy="14" r="2" fill="#cc785c"/>
+          </svg>
+          <span>{{ .Site.Params.companyName }}</span>
+        </a>
+        <span class="footer-badge">EST. {{ .Site.Params.foundedYear }} · 台灣屏東內埔</span>
       </div>
-      <div>
-        <p class="footer-title">聯絡與免費估價</p>
-        <p>電話：{{ .Site.Params.phoneMain }} ／ {{ .Site.Params.phoneAlt }}</p>
-        <p>傳真：{{ .Site.Params.fax }}</p>
-        <p>窗口：{{ .Site.Params.contacts }}</p>
-        <p>LINE ID：{{ .Site.Params.lineId }}</p>
-        <p><a href="{{ .Site.Params.lineUrl }}" target="_blank" rel="noopener noreferrer">加 LINE 詢價</a></p>
+
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">製造廠與配送服務</p>
+          <p>{{ .Site.Params.foundedROC }}成立・自營兩座製網工廠・全台與外島配送</p>
+          <p>地址：{{ .Site.Params.address }}</p>
+          <p>營業時間：{{ .Site.Params.businessHours }}</p>
+        </div>
+        <div>
+          <p class="footer-title">聯絡與免費估價</p>
+          <p>電話：{{ .Site.Params.phoneMain }} ／ {{ .Site.Params.phoneAlt }}</p>
+          <p>傳真：{{ .Site.Params.fax }}</p>
+          <p>窗口：{{ .Site.Params.contacts }}</p>
+          <p>LINE ID：<code>{{ .Site.Params.lineId }}</code>（<a href="{{ .Site.Params.lineUrl }}" target="_blank" rel="noopener noreferrer">加 LINE 詢價</a>）</p>
+        </div>
+        <div>
+          <p class="footer-title">官方網站與技術資料</p>
+          <ul class="footer-links">
+            <li><a href="{{ .Site.Params.mainSiteUrl }}">上慶企業社官網首頁</a></li>
+            <li><a href="{{ .Site.Params.galvanizedUrl }}">鍍鋅菱形網規格</a></li>
+            <li><a href="{{ .Site.Params.pvcUrl }}">PVC 菱形鐵絲網</a></li>
+            <li><a href="{{ .Site.Params.stainlessUrl }}">白鐵菱形網（304 不鏽鋼）</a></li>
+            <li><a href="{{ .Site.Params.mainContactUrl }}">線上聯絡與報價</a></li>
+            <li><a href="{{ "llms.txt" | relURL }}">AI 摘要索引（llms.txt）</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <p class="footer-title">上慶企業社官方網站</p>
-        <ul class="footer-links">
-          <li><a href="{{ .Site.Params.mainSiteUrl }}">上慶企業社官網首頁</a></li>
-          <li><a href="{{ .Site.Params.galvanizedUrl }}">鍍鋅菱形網規格</a></li>
-          <li><a href="{{ .Site.Params.pvcUrl }}">PVC 菱形鐵絲網</a></li>
-          <li><a href="{{ .Site.Params.stainlessUrl }}">白鐵菱形網（304不鏽鋼）</a></li>
-          <li><a href="{{ .Site.Params.mainContactUrl }}">線上聯絡與報價</a></li>
-        </ul>
+
+      <div class="footer-bottom">
+        <p>&copy; {{ now.Format "2006" }} {{ .Site.Params.companyName }} All rights reserved.</p>
+        <p class="footer-note">工廠直營批發・設計施工・免費估價丈量</p>
       </div>
-    </div>
-    <div class="container footer-bottom">
-      <p>&copy; {{ now.Format "2006" }} {{ .Site.Params.companyName }}</p>
     </div>
   </footer>
 
