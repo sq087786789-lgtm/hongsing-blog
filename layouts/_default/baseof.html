@@ -21,7 +21,7 @@
   {{- end }}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
   {{- $orgSchema := dict
     "@context" "https://schema.org"
@@ -79,13 +79,13 @@
       <a class="brand" href="{{ "" | relURL }}">
         <svg class="brand-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
           <rect x="1.5" y="1.5" width="25" height="25" rx="5" stroke="currentColor" stroke-width="1.5"/>
-          <path d="M14 4L24 14L14 24L4 14L14 4Z" stroke="#cc785c" stroke-width="1.6"/>
-          <path d="M9 9L19 19M19 9L9 19" stroke="currentColor" stroke-width="1.25" stroke-opacity="0.72"/>
-          <circle cx="14" cy="14" r="2" fill="#cc785c"/>
+          <path d="M14 4L24 14L14 24L4 14L14 4Z" stroke="#a83b28" stroke-width="1.6"/>
+          <path d="M9 9L19 19M19 9L9 19" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.65"/>
+          <circle cx="14" cy="14" r="2" fill="#a83b28"/>
         </svg>
         <span class="brand-text">
-          <span class="brand-name">{{ .Site.Params.companyShort }}</span>
-          <span class="brand-sub">菱形網指南</span>
+          <span class="brand-name">{{ .Site.Params.companyShort }}<span class="brand-dot" aria-hidden="true">.</span></span>
+          <span class="brand-tagline">菱形網 · 規格指南 · 圍籬實務</span>
         </span>
       </a>
 
@@ -105,7 +105,7 @@
 
         <ul id="site-menu" class="site-menu" popover="auto">
           <li><a href="{{ "" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>首頁</a></li>
-          <li><a href="{{ "posts/" | relURL }}"{{ if eq .Section "posts" }} aria-current="page"{{ end }}>全部文章</a></li>
+          <li><a href="{{ "posts/" | relURL }}"{{ if eq .Section "posts" }} aria-current="page"{{ end }}>選購筆記</a></li>
           <li><a href="{{ .Site.Params.mainProductsUrl }}">產品總覽</a></li>
           <li><a href="{{ .Site.Params.mainCaseUrl }}">工程實績</a></li>
           <li class="menu-cta-item"><a class="nav-cta" href="{{ .Site.Params.lineUrl }}" target="_blank" rel="noopener noreferrer">LINE 免費估價</a></li>
@@ -187,10 +187,10 @@
     <div class="container">
       <div class="footer-brand-bar">
         <a class="footer-brand" href="{{ "" | relURL }}">
-          <svg class="brand-mark" width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <svg class="brand-mark" width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true">
             <rect x="1.5" y="1.5" width="25" height="25" rx="5" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M14 4L24 14L14 24L4 14L14 4Z" stroke="#cc785c" stroke-width="1.6"/>
-            <circle cx="14" cy="14" r="2" fill="#cc785c"/>
+            <path d="M14 4L24 14L14 24L4 14L14 4Z" stroke="#a83b28" stroke-width="1.6"/>
+            <circle cx="14" cy="14" r="2" fill="#a83b28"/>
           </svg>
           <span>{{ .Site.Params.companyName }}</span>
         </a>
@@ -218,6 +218,8 @@
             <li><a href="{{ .Site.Params.galvanizedUrl }}">鍍鋅菱形網規格</a></li>
             <li><a href="{{ .Site.Params.pvcUrl }}">PVC 菱形鐵絲網</a></li>
             <li><a href="{{ .Site.Params.stainlessUrl }}">白鐵菱形網（304 不鏽鋼）</a></li>
+            <li><a href="{{ .Site.Params.weldedMeshUrl }}">點焊鋼絲網（點焊網）規格</a></li>
+            <li><a href="{{ .Site.Params.pipeUrl }}">錏管／鍍鋅管尺寸表</a></li>
             <li><a href="{{ .Site.Params.mainContactUrl }}">線上聯絡與報價</a></li>
             <li><a href="{{ "llms.txt" | relURL }}">AI 摘要索引（llms.txt）</a></li>
           </ul>
@@ -225,7 +227,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; {{ now.Format "2006" }} {{ .Site.Params.companyName }} All rights reserved.</p>
+        <p class="footer-copy">&copy; {{ now.Format "2006" }} {{ .Site.Params.companyName }}</p>
         <p class="footer-note">工廠直營批發・設計施工・免費估價丈量</p>
       </div>
     </div>
@@ -256,6 +258,59 @@
         wrapper.setAttribute('aria-label', '規格資料對照表');
         table.parentNode.insertBefore(wrapper, table);
         wrapper.appendChild(table);
+      }
+
+      var tocAside = document.querySelector('.hs-toc');
+      var tocNav = document.querySelector('.hs-toc-nav');
+      var prose = document.querySelector('.prose');
+      if (!tocAside || !tocNav || !prose) return;
+
+      var headings = prose.querySelectorAll('h2, h3');
+      if (headings.length < 2) return;
+
+      var tocLinks = [];
+      for (var k = 0; k < headings.length; k++) {
+        var el = headings[k];
+        if (!el.id) {
+          el.id = 'sec-' + (k + 1);
+        }
+        var link = document.createElement('a');
+        link.href = '#' + el.id;
+        link.textContent = (el.textContent || '').trim();
+        if (el.tagName === 'H3') {
+          link.className = 'hs-toc-sub';
+        }
+        tocNav.appendChild(link);
+        tocLinks.push({ id: el.id, el: el, link: link });
+      }
+      tocAside.hidden = false;
+
+      if (typeof IntersectionObserver === 'function' && tocLinks.length > 0) {
+        var currentId = tocLinks[0].id;
+        function setActive(id) {
+          currentId = id;
+          for (var m = 0; m < tocLinks.length; m++) {
+            if (tocLinks[m].id === id) {
+              tocLinks[m].link.setAttribute('aria-current', 'true');
+            } else {
+              tocLinks[m].link.removeAttribute('aria-current');
+            }
+          }
+        }
+        setActive(currentId);
+
+        var io = new IntersectionObserver(function (entries) {
+          for (var e = 0; e < entries.length; e++) {
+            if (entries[e].isIntersecting) {
+              setActive(entries[e].target.id);
+              break;
+            }
+          }
+        }, { rootMargin: '-80px 0px -65% 0px', threshold: 0 });
+
+        for (var n = 0; n < tocLinks.length; n++) {
+          io.observe(tocLinks[n].el);
+        }
       }
     })();
   </script>

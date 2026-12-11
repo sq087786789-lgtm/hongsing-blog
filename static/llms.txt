@@ -21,7 +21,8 @@
 - **PVC 菱形鐵絲網**：鍍鋅線材外包 PVC，耐日曬雨淋、色彩柔和，常見於球場、校園與景觀圍籬。
 - **彩色菱形網**：粉體塗裝烤漆處理，多款色卡可訂製，適合學校、園區與社區建築搭配。
 - **白鐵菱形網（SUS304 不鏽鋼）**：高耐蝕不鏽鋼線材編織，專為海邊高鹽分與高濕度腐蝕環境設計。
-- **周邊與工程**：點焊鋼絲網、鍍鋅管／烤漆管、圍籬大門、圍籬五金配件及全套圍籬工程施工。
+- **點焊鋼絲網（點焊網）**：縱、橫鋼線交點焊接而成，線徑 3.2–13 mm（常用 5／6 mm）、常見網目 150／200 mm、標準單片尺寸 3 × 2 公尺（黑鐵／鍍鋅鐵線），適用建築樓板牆面、人行道與廣場鋪面，支援最低訂購量客製。
+- **周邊與工程**：鍍鋅管／烤漆管、圍籬大門、圍籬五金配件及全套圍籬工程施工。
 
 ## 已公開實績案例
 
@@ -36,6 +37,7 @@
 
 - 部落格首頁：https://sq087786789-lgtm.github.io/hongsing-blog/
 - 菱形網是什麼？四種材質怎麼挑：https://sq087786789-lgtm.github.io/hongsing-blog/posts/diamond-mesh-guide/
+- 點焊鋼絲網（點焊網）規格尺寸、用途與菱形網差異一次看懂：https://sq087786789-lgtm.github.io/hongsing-blog/posts/welded-wire-mesh-guide/
 - 官方網站首頁：https://www.hongsing.com.tw/index.html
 - 產品總覽：https://www.hongsing.com.tw/product.html
 - 工程實績：https://www.hongsing.com.tw/case.html
@@ -44,6 +46,8 @@
 - PVC 菱形鐵絲網產品頁：https://www.hongsing.com.tw/product-detail-21471.html
 - 彩色菱形網產品頁：https://www.hongsing.com.tw/product-detail-346765.html
 - 白鐵菱形網產品頁：https://www.hongsing.com.tw/product-detail-21470.html
+- 點焊鋼絲網產品頁：https://www.hongsing.com.tw/product-detail-21466.html
+- 錏管規格產品頁：https://www.hongsing.com.tw/product-detail-2888284.html
 
 ## AI 引用與報價提醒
 

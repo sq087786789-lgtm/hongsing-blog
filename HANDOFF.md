@@ -1,15 +1,18 @@
 # HANDOFF — hongsing-blog（給下一個 AI 繼續做）
 
 > 給接手的 AI：這份檔案是唯一正確的現況說明。先讀完它、再讀 `README.md` 和 `AGENTS.md`，不要只看 GitHub repo 就以為骨架已經齊了。
-> 最後更新：2026-12-10 10:15（台北時間）
+> 最後更新：2026-12-11 16:05（台北時間）
 > 業主：Raj，上慶企業社 S.Q Manufacturers Co.（原鴻興製網）
 > 目的：做一個自家部落格，搶「菱形網報價」「菱形網規格」「菱形網怎麼挑」這類通用關鍵字，帶來 LINE / 免費估價詢問，並作為未來整合上慶官網與 GEO 知識庫的母版。
 
 ## 0. 一句話現況（先看這段）
 
-- 2026-12-10 已完成重新設計並推送至 `origin/main`：參考 `VoltAgent/awesome-design-md` 的 `Claude` 溫潤米紙職人編輯風（`#faf9f5` 暖米紙底、`#efe9de` 燕麥卡、`#181715` 深碳墨檔案卡、`#cc785c` 陶土赤褐 CTA、`Noto Serif TC` 標題），並補齊 `DESIGN.md`、`static/llms.txt` 與文章頁 `FAQPage` JSON-LD 作為未來官網整合與 GEO 基礎；已完成本機 Hugo 建置、JSON-LD 驗證與桌機／手機瀏覽器截圖驗收。
-- 部落格本機位置 `E:\GPT\hongsing-blog` 已與遠端 `origin/main` 同步並發佈至 GitHub Pages（`https://sq087786789-lgtm.github.io/hongsing-blog/`）。
-- 正式網域與託管規劃：目前暫放 GitHub Pages 測試，未來整合正式官網＋部落格＋GEO 時建議採「GitHub 私有倉庫 ＋ Cloudflare Pages（免費商用、無上限靜態流量、支援 `_redirects` 301 永久轉址與 Functions 擴充）」。
+- 2026-12-10～12-11 已完成改版為 **「米紙編輯實驗室風」（Warm Editorial Lab）**，導入磚紅 `#a83b28` ＋ 松林綠 `#1f5c44` 雙色層次與大字體（正文 `19px`、左側目錄 `19–20px`、頁首 `1.85rem`），並新增正式指南文章 [content/posts/welded-wire-mesh-guide.md](file:///E:/GPT/hongsing-blog/content/posts/welded-wire-mesh-guide.md)（點焊鋼絲網規格、用途與菱形網差異，100% 依據官網 `product-detail-21466.html` 公開資料）及首頁 6 大產品卡（3×2 對稱），本次一併推送至 `origin/main` 同步部署至 **Cloudflare Pages**（`https://hongsing-blog.pages.dev/`）與 **GitHub Pages**（`https://sq087786789-lgtm.github.io/hongsing-blog/`）。
+- **2026-12-11 已向中華黃頁確認之合約與網域歸屬事實**：
+  1. 本期 2 萬元整包方案剛續約，到期日為 **`2027-10-02`**。
+  2. **`hongsing.com.tw` 網域所有權歸中華黃頁**（非上慶企業社名下；未續約後 33 天將釋放）。
+  3. 中華黃頁以資安考量拒絕新增指向外部（Cloudflare Pages / GitHub Pages）的 `blog.hongsing.com.tw` CNAME。
+- **雙軌策略**：至 `2027-10-02` 前維持舊站 `www.hongsing.com.tw` 接單不中斷，同時另行註冊一個 **100% 歸屬上慶企業社自己名下的新網域**，直接綁定 Cloudflare Pages 養這套部落格與未來官網資產。
 
 ## 1. 這個專案是什麼
 
@@ -196,12 +199,12 @@ git push origin main
 
 ## 10. 已排定的文章（照順序寫）
 
-1. 菱形網是什麼？鍍鋅、PVC、彩色、白鐵四種材質怎麼挑（`diamond-mesh-guide.md`，已寫骨架）
-2. 菱形網報價怎麼算？線徑、孔徑、高度、長度（`diamond-mesh-price.md`，草稿）
-3. 菱形網規格表：線徑、孔徑、高度對照（`diamond-mesh-specs.md`，草稿）
-4. 農地、果園圍籬用哪種
-5. 球場、學校圍籬用哪種
-6. 點焊鋼絲網和菱形網差在哪
+1. 菱形網是什麼？鍍鋅、PVC、彩色、白鐵四種材質怎麼挑（`diamond-mesh-guide.md`，已發佈 `draft: false`）
+2. 點焊鋼絲網（點焊網）規格尺寸、用途與菱形網差異一次看懂（`welded-wire-mesh-guide.md`，已發佈 `draft: false`）
+3. 菱形網報價怎麼算？線徑、孔徑、高度、長度（`diamond-mesh-price.md`，草稿）
+4. 菱形網規格表：線徑、孔徑、高度對照（`diamond-mesh-specs.md`，草稿）
+5. 農地、果園圍籬用哪種
+6. 球場、學校圍籬用哪種
 
 每篇固定格式：結論、規格表、挑選建議、FAQ、CTA（LINE SQ0968999809、免費估價），並連回主站對應產品頁和工程實績，不要只連首頁。
 
@@ -215,12 +218,16 @@ git push origin main
 - 圖片 alt 不要用檔名，要寫產品名稱，例如 `鍍鋅菱形網-6尺`。
 - 文章 title 不要跟主站一樣尾巴帶「首頁」；description 寫 120–150 字。
 
-## 12. 未確認的事項（接手前先問 Raj，不要自己猜）
+## 12. 網域、合約與待確認事項（接手前先讀）
 
-- `hongsing.com.tw` 的 DNS 是誰在管：Raj 或網站廠商，未知。
-- 報價區間：報價文章需要核准價格區間，目前沒有。不要用東雲文章裡的 1000–2000 元或每才數字。
-- 規格與壽命年數：第一篇與第三篇裡的材質表、壽命年數有 TODO，要請子馨 / 政宇核對，確認跟主站產品頁一致。
-- 已確認事項（2026-12-09）：營業時間為 `週一至週五 08:00–17:00`；兩支市話 `08-778-6789` 與 `08-778-1165` 皆保留；Google Search Console 帳號為 `sq087786789@gmail.com`（已驗證 `https://www.hongsing.com.tw/`）。
+- **網域與合約已確認事實（2026-12-11 向中華黃頁確認）**：
+  - `hongsing.com.tw` 本期約 2 萬元整包方案剛續約，**到期日為 `2027-10-02`**（未續約後 33 天網域將釋放）。
+  - **`hongsing.com.tw` 網域所有權歸中華黃頁**（非上慶企業社名下）。
+  - **中華黃頁拒絕外部 CNAME**：基於資安考量，不開放將 `blog.hongsing.com.tw` 指向 Cloudflare Pages 或 GitHub Pages 等外部主機。
+- **已確認公司資料（2026-12-09）**：營業時間為 `週一至週五 08:00–17:00`；兩支市話 `08-778-6789` 與 `08-778-1165` 皆保留；Google Search Console 帳號為 `sq087786789@gmail.com`（已驗證 `https://www.hongsing.com.tw/`）。
+- **待補資料**：
+  - 報價區間：報價文章需要核准價格區間，目前沒有。不要用東雲文章裡的 1000–2000 元或每才數字。
+  - 規格與壽命年數：第一篇與第三篇裡的材質表、壽命年數有 TODO，要請子馨 / 政宇核對，確認跟主站產品頁一致。
 
 ## 13. 官網 SEO 背景（這個 repo 不改官網，但寫文章要知道）
 
@@ -232,12 +239,12 @@ git push origin main
 - 22 頁內仍含部分檔名圖片 `alt`（例如 `IMG_5572.JPG`）
 - 平台 `robots.txt` 未列 `Sitemap:` 行（後台不開放編輯）
 
-## 14. 下一步建議順序（給接手的 AI）
+## 14. 下一步建議順序（雙軌策略，給接手的 AI）
 
-1. ~~補齊 10 個缺的檔案並推上 GitHub `main`~~（已於 2026-12-09 完成並通過本機 Hugo 建置驗證）
-2. 設 GitHub Pages（Source: GitHub Actions、Custom domain: `blog.hongsing.com.tw`）、加 DNS CNAME（`blog` → `sq087786789-lgtm.github.io`）、上線驗證 https://blog.hongsing.com.tw/
-3. 在 Google Search Console 提交 `https://blog.hongsing.com.tw/sitemap.xml`
-4. 請子馨 / 政宇核對第一篇與第三篇的材質表和壽命年數，把 TODO 清掉
-5. 拿到核准價格區間後，再把第二篇報價文從草稿改成發佈
-6. 補齊第三篇規格表並發佈，再寫第 4–6 篇
-7. 每完成一步就更新這份 HANDOFF，把「還沒做」改成「已驗證」，並寫上驗證方法
+1. ~~補齊檔案、改版並新增點焊鋼絲網指南，推上 `origin/main` 同步部署 Cloudflare Pages 與 GitHub Pages~~（2026-12-11 完成推送與實測）
+2. 由 Raj 註冊一個 **100% 登記在上慶企業社名下** 的自有新網域，DNS 掛免費 Cloudflare 並直接綁定 Cloudflare Pages（替代被中華黃頁鎖住的 `blog.hongsing.com.tw`）
+3. 新網域上線後更新 `hugo.toml` `baseURL`、`robots.txt`、`llms.txt`，並送 Google Search Console 提交新網域 `sitemap.xml`
+4. 在舊站 `www.hongsing.com.tw` 產品頁／YouTube／FB／LINE／Google 商家檔案加上新網域指南連結導流，同時維持舊站接單至 `2027-10-02`
+5. 請子馨 / 政宇核對第一篇與規格草稿的材質表和壽命年數，把 TODO 清掉
+6. 拿到核准價格區間後，補齊報價文從草稿改成發佈，再寫農地與球場篇
+7. `2027-08`（到期前 2 個月）依新網域表現決定是否停止中華黃頁 2 萬元方案（屆時切勿等過期 33 天釋放）

@@ -1,224 +1,185 @@
 {{ define "main" }}
-<section class="band band-hero">
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <p class="hero-kicker">
-        <span class="kicker-dot" aria-hidden="true"></span>
-        <span>{{ .Site.Params.foundedROC }}創立・自營兩座工廠・全台與外島配送</span>
+<div class="container">
+  <section class="hs-hero" aria-labelledby="hs-hero-title">
+    <div class="hs-hero-copy">
+      <p class="hs-eyebrow">
+        <span class="hs-status-dot" aria-hidden="true"></span>
+        <span>{{ .Site.Params.foundedROC }}創立 · 工廠直營 · 菱形網與圍籬實務</span>
       </p>
-      <h1>40 年菱形網製造廠<br>寫的挑選指南</h1>
-      <p class="hero-lead">{{ .Description | default .Site.Params.description }}</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="{{ .Site.Params.lineUrl }}" target="_blank" rel="noopener noreferrer">加 LINE 免費估價（{{ .Site.Params.lineId }}）</a>
-        <a class="btn btn-secondary" href="{{ "posts/" | relURL }}">看全部選購文章</a>
+      <h1 class="hs-hero-title" id="hs-hero-title">把工程經驗，<br>變成挑對網的依據。</h1>
+      <p class="hs-hero-description">{{ .Description | default .Site.Params.description }}</p>
+      <div class="hs-hero-actions">
+        <a class="hs-button hs-button-primary" href="#guides">
+          <span>閱讀選購指南</span>
+          <span aria-hidden="true">&nearr;</span>
+        </a>
+        <a class="hs-button-text" href="{{ .Site.Params.lineUrl }}" target="_blank" rel="noopener noreferrer">加 LINE 免費估價（{{ .Site.Params.lineId }}）</a>
       </div>
     </div>
 
-    <aside class="factory-dossier" aria-label="上慶企業社工廠核心資訊">
-      <svg class="dossier-mesh" viewBox="0 0 320 280" fill="none" aria-hidden="true">
-        <defs>
-          <pattern id="diamond-weave" width="32" height="32" patternUnits="userSpaceOnUse">
-            <path d="M16 0L32 16L16 32L0 16Z" stroke="#faf9f5" stroke-width="0.9"/>
-          </pattern>
-        </defs>
-        <rect width="320" height="280" fill="url(#diamond-weave)"/>
-      </svg>
-
-      <div class="dossier-inner">
-        <div class="dossier-top">
-          <span class="dossier-code">S.Q MANUFACTURERS · EST. {{ .Site.Params.foundedYear }}</span>
-          <span class="dossier-status"><i aria-hidden="true"></i>工廠直營接單</span>
-        </div>
-
-        <div class="dossier-stats">
-          <div class="stat-tile">
-            <p class="stat-num">40+</p>
-            <p class="stat-label">年製網與圍籬實務經驗</p>
-          </div>
-          <div class="stat-tile">
-            <p class="stat-num">2 座</p>
-            <p class="stat-label">屏東內埔自營製網工廠</p>
-          </div>
-          <div class="stat-tile">
-            <p class="stat-num">4 大材質</p>
-            <p class="stat-label">鍍鋅・PVC・彩色・SUS304</p>
-          </div>
-          <div class="stat-tile">
-            <p class="stat-num">全島＋外島</p>
-            <p class="stat-label">材料批發・丈量施工配送</p>
-          </div>
-        </div>
-
-        <div class="dossier-footer">
-          <span class="dossier-foot-label">公開工程實績</span>
-          <p class="dossier-cases">群創光電 ・ 台電核三廠 ・ 成功大學化工所 ・ 文元國小 ・ 屏菸 1936</p>
-        </div>
-      </div>
+    <aside class="hs-hero-art" aria-label="上慶企業社工廠標記">
+      <span class="hs-art-grid" aria-hidden="true"></span>
+      <span class="hs-art-ring hs-art-ring-1" aria-hidden="true"></span>
+      <span class="hs-art-ring hs-art-ring-2" aria-hidden="true"></span>
+      <span class="hs-art-core" aria-hidden="true">S.Q<span>&nearr;</span></span>
+      <span class="hs-art-label">HONGSING · EST. {{ .Site.Params.foundedYear }}</span>
     </aside>
-  </div>
-</section>
+  </section>
 
-<section class="band band-soft" aria-labelledby="latest-posts-heading">
-  <div class="container">
-    <div class="section-head">
+  <section class="hs-section" id="guides" aria-labelledby="guides-heading">
+    <div class="hs-section-heading">
       <div>
-        <p class="section-eyebrow">選購百科 / GUIDES</p>
-        <h2 id="latest-posts-heading">最新指南文章</h2>
+        <p class="hs-eyebrow">選購筆記</p>
+        <h2 id="guides-heading">持續整理的實務指南</h2>
       </div>
-      <a class="section-more" href="{{ "posts/" | relURL }}">瀏覽全部文章 &rarr;</a>
+      <span class="hs-section-index" aria-hidden="true">01 /</span>
     </div>
 
     {{- $posts := where .Site.RegularPages "Section" "posts" -}}
-    {{- if le (len $posts) 2 -}}
-    <div class="spotlight-stack">
-      {{- range $posts }}
-      <article class="spotlight-card">
-        <div class="spotlight-main">
-          <div class="spotlight-meta">
-            <span class="badge-coral">精選入門指南</span>
-            <time class="meta-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-            <span class="meta-read">閱讀約 {{ .ReadingTime }} 分鐘</span>
-          </div>
-          <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-          <p class="spotlight-desc">{{ .Description }}</p>
-          <div class="spotlight-actions">
-            <a class="btn btn-primary" href="{{ .RelPermalink }}">閱讀完整指南 &rarr;</a>
-          </div>
-        </div>
-
-        <div class="spotlight-aside">
-          <p class="aside-label">這篇幫你解決什麼問題</p>
-          <ul class="aside-checklist">
-            <li>鍍鋅、PVC、彩色、白鐵四種材質一表對照</li>
-            <li>農地、球場、住家與海邊高鹽分場地怎麼選</li>
-            <li>買網自裝與連工帶料的實務差異</li>
-            <li>報價前需準備的長度、高度、孔徑資訊</li>
-          </ul>
-          {{- with .Params.keywords }}
-          <div class="tag-row">
-            {{- range first 4 . }}
-            <span class="badge-pill">{{ . }}</span>
-            {{- end }}
-          </div>
+    {{- range first 1 $posts -}}
+    <article class="hs-featured">
+      <a class="hs-post-visual hs-visual-fallback" href="{{ .RelPermalink }}" aria-label="{{ .Title }}" tabindex="-1">
+        <span class="hs-visual-grid" aria-hidden="true"></span>
+        <span class="hs-visual-orbit" aria-hidden="true"></span>
+        <span class="hs-visual-mark" aria-hidden="true">網<span>#01</span></span>
+        <span class="hs-visual-label" aria-hidden="true">DIAMOND MESH · GUIDE</span>
+      </a>
+      <div class="hs-featured-content">
+        <p class="hs-eyebrow">最新指南</p>
+        <div class="hs-post-meta">
+          {{- with .Params.categories }}
+          <span class="hs-post-category">{{ index . 0 }}</span>
+          <span class="hs-meta-divider" aria-hidden="true">/</span>
           {{- end }}
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006 年 1 月 2 日" }}</time>
+          <span class="hs-meta-divider" aria-hidden="true">/</span>
+          <span>閱讀約 {{ .ReadingTime }} 分鐘</span>
+        </div>
+        <h3 class="hs-post-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <p class="hs-post-excerpt">{{ .Description }}</p>
+        <a class="hs-read-more" href="{{ .RelPermalink }}">
+          <span>閱讀完整文章</span>
+          <span aria-hidden="true">&nearr;</span>
+        </a>
+      </div>
+    </article>
+    {{- end -}}
+
+    {{- $more := after 1 $posts -}}
+    {{- if gt (len $more) 0 -}}
+    <div class="hs-section-heading-small">
+      <h3>近期文章</h3>
+    </div>
+    <div class="hs-post-grid">
+      {{- range $i, $p := $more -}}
+      <article class="hs-card">
+        <a class="hs-post-visual hs-visual-fallback hs-visual-fallback--{{ add (mod $i 2) 2 }}" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">
+          <span class="hs-visual-grid"></span>
+          <span class="hs-visual-orbit"></span>
+          <span class="hs-visual-mark">#<span>0{{ add $i 2 }}</span></span>
+        </a>
+        <div class="hs-card-content">
+          <div class="hs-post-meta">
+            {{- with $p.Params.categories }}
+            <span class="hs-post-category">{{ index . 0 }}</span>
+            <span class="hs-meta-divider" aria-hidden="true">/</span>
+            {{- end }}
+            <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2006-01-02" }}</time>
+          </div>
+          <h4 class="hs-post-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h4>
+          <p class="hs-post-excerpt">{{ $p.Description }}</p>
+          <a class="hs-read-more" href="{{ $p.RelPermalink }}"><span>閱讀文章</span><span aria-hidden="true">&nearr;</span></a>
         </div>
       </article>
-      {{- end }}
-    </div>
-    {{- else -}}
-    <div class="card-grid">
-      {{- range $posts }}
-      <article class="card">
-        <p class="card-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></p>
-        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-        <p>{{ .Description }}</p>
-        <a class="card-link" href="{{ .RelPermalink }}">閱讀完整指南 &rarr;</a>
-      </article>
-      {{- end }}
+      {{- end -}}
     </div>
     {{- end -}}
-  </div>
-</section>
+  </section>
 
-<section class="band band-canvas" aria-labelledby="main-products-heading">
-  <div class="container">
-    <div class="section-head">
+  <section class="hs-section hs-section-border" aria-labelledby="materials-heading">
+    <div class="hs-section-heading">
       <div>
-        <p class="section-eyebrow">工廠直營主力規格 / MATERIALS</p>
-        <h2 id="main-products-heading">四種菱形網材質總覽</h2>
+        <p class="hs-eyebrow">材質與規格總覽</p>
+        <h2 id="materials-heading">主力產品與規格總覽</h2>
       </div>
-      <a class="section-more" href="{{ .Site.Params.mainProductsUrl }}">前往官網產品總覽 &rarr;</a>
+      <span class="hs-section-index" aria-hidden="true">02 /</span>
     </div>
 
-    <div class="material-grid">
-      <article class="material-card">
-        <div class="material-top">
-          <div class="swatch swatch-galv" aria-hidden="true">
-            <svg viewBox="0 0 40 40" fill="none">
-              <path d="M20 4L36 20L20 36L4 20Z" stroke="#646d75" stroke-width="2"/>
-              <path d="M12 12L28 28M28 12L12 28" stroke="#9aa3ab" stroke-width="1.6"/>
-            </svg>
-          </div>
-          <span class="material-code">GALVANIZED</span>
+    <div class="hs-material-grid">
+      <article class="hs-material-card">
+        <div class="hs-material-head">
+          <span class="hs-material-num">01</span>
+          <span class="hs-material-code">GALVANIZED</span>
         </div>
         <h3><a href="{{ .Site.Params.galvanizedUrl }}">鍍鋅菱形網</a></h3>
-        <p>農地、果園、工廠與大範圍圍籬首選，提供高／低鍍鋅規格與客製高度，強度高且預算最實在。</p>
-        <div class="material-footer">
-          <span class="badge-pill">農地・工廠・大範圍</span>
-          <a class="text-link" href="{{ .Site.Params.galvanizedUrl }}">查看官網規格 &rarr;</a>
-        </div>
+        <p>農地、果園、工廠與大範圍圍籬首選，提供高／低鍍鋅規格與客製高度，強度高且預算實在。</p>
+        <a class="hs-read-more" href="{{ .Site.Params.galvanizedUrl }}"><span>查看官網規格</span><span aria-hidden="true">&nearr;</span></a>
       </article>
 
-      <article class="material-card">
-        <div class="material-top">
-          <div class="swatch swatch-pvc" aria-hidden="true">
-            <svg viewBox="0 0 40 40" fill="none">
-              <path d="M20 4L36 20L20 36L4 20Z" stroke="#1e5641" stroke-width="2.2"/>
-              <path d="M12 12L28 28M28 12L12 28" stroke="#368065" stroke-width="1.8"/>
-            </svg>
-          </div>
-          <span class="material-code">PVC COATED</span>
+      <article class="hs-material-card">
+        <div class="hs-material-head">
+          <span class="hs-material-num">02</span>
+          <span class="hs-material-code">PVC COATED</span>
         </div>
         <h3><a href="{{ .Site.Params.pvcUrl }}">PVC 菱形鐵絲網</a></h3>
-        <p>鍍鋅線材外包 PVC，耐日曬與雨淋、手感圓潤不傷人，常見於球場、校園與景觀圍籬。</p>
-        <div class="material-footer">
-          <span class="badge-pill">球場・校園・景觀</span>
-          <a class="text-link" href="{{ .Site.Params.pvcUrl }}">查看官網規格 &rarr;</a>
-        </div>
+        <p>鍍鋅線材外包 PVC，耐日曬雨淋、手感圓潤不傷人，常見於球場、校園與社區景觀圍籬。</p>
+        <a class="hs-read-more" href="{{ .Site.Params.pvcUrl }}"><span>查看官網規格</span><span aria-hidden="true">&nearr;</span></a>
       </article>
 
-      <article class="material-card">
-        <div class="material-top">
-          <div class="swatch swatch-color" aria-hidden="true">
-            <svg viewBox="0 0 40 40" fill="none">
-              <path d="M20 4L36 20L20 36L4 20Z" stroke="#cc785c" stroke-width="2.2"/>
-              <path d="M12 12L28 28M28 12L12 28" stroke="#d49442" stroke-width="1.8"/>
-            </svg>
-          </div>
-          <span class="material-code">COLOR COATED</span>
+      <article class="hs-material-card">
+        <div class="hs-material-head">
+          <span class="hs-material-num">03</span>
+          <span class="hs-material-code">COLOR COATED</span>
         </div>
         <h3><a href="{{ .Site.Params.colorUrl }}">彩色菱形網</a></h3>
-        <p>粉體塗裝烤漆處理，提供多款色卡可配合建築與社區外觀訂製，兼顧結構防護與整體美觀。</p>
-        <div class="material-footer">
-          <span class="badge-pill">社區・園區・客製色</span>
-          <a class="text-link" href="{{ .Site.Params.colorUrl }}">查看官網規格 &rarr;</a>
-        </div>
+        <p>粉體塗裝烤漆處理，多款色卡可配合建築與園區外觀訂製，兼顧結構防護與整體美觀。</p>
+        <a class="hs-read-more" href="{{ .Site.Params.colorUrl }}"><span>查看官網規格</span><span aria-hidden="true">&nearr;</span></a>
       </article>
 
-      <article class="material-card">
-        <div class="material-top">
-          <div class="swatch swatch-sus" aria-hidden="true">
-            <svg viewBox="0 0 40 40" fill="none">
-              <path d="M20 4L36 20L20 36L4 20Z" stroke="#475059" stroke-width="2"/>
-              <path d="M12 12L28 28M28 12L12 28" stroke="#85909b" stroke-width="1.6"/>
-            </svg>
-          </div>
-          <span class="material-code">SUS304 STAINLESS</span>
+      <article class="hs-material-card">
+        <div class="hs-material-head">
+          <span class="hs-material-num">04</span>
+          <span class="hs-material-code">SUS304 STAINLESS</span>
         </div>
         <h3><a href="{{ .Site.Params.stainlessUrl }}">白鐵菱形網（SUS304）</a></h3>
         <p>高耐蝕不鏽鋼線材編織，專為海邊高鹽分、養殖區與高濕度腐蝕環境設計，使用年限最長。</p>
-        <div class="material-footer">
-          <span class="badge-pill">海邊・高鹽分・耐腐蝕</span>
-          <a class="text-link" href="{{ .Site.Params.stainlessUrl }}">查看官網規格 &rarr;</a>
+        <a class="hs-read-more" href="{{ .Site.Params.stainlessUrl }}"><span>查看官網規格</span><span aria-hidden="true">&nearr;</span></a>
+      </article>
+
+      <article class="hs-material-card">
+        <div class="hs-material-head">
+          <span class="hs-material-num">05</span>
+          <span class="hs-material-code">WELDED WIRE MESH</span>
         </div>
+        <h3><a href="{{ "posts/welded-wire-mesh-guide/" | relURL }}">點焊鋼絲網（點焊網）</a></h3>
+        <p>縱橫鋼線交點焊接成型、網片硬挺平整，標準 3×2 公尺，適用樓板、牆面、人行道與廣場鋪面。</p>
+        <a class="hs-read-more" href="{{ .Site.Params.weldedMeshUrl }}"><span>查看官網規格</span><span aria-hidden="true">&nearr;</span></a>
+      </article>
+
+      <article class="hs-material-card">
+        <div class="hs-material-head">
+          <span class="hs-material-num">06</span>
+          <span class="hs-material-code">GALVANIZED PIPE</span>
+        </div>
+        <h3><a href="{{ .Site.Params.pipeUrl }}">錏管與熱浸鍍鋅立柱</a></h3>
+        <p>搭配菱形網與圍籬工程使用，常備 1-1/4" 至 4" 圓管及對應方管，依耐用年限與海邊環境挑選。</p>
+        <a class="hs-read-more" href="{{ .Site.Params.pipeUrl }}"><span>查看官網規格</span><span aria-hidden="true">&nearr;</span></a>
       </article>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="band band-cta" aria-label="免費估價諮詢">
-  <div class="container">
-    <div class="cta-band-coral">
-      <div class="cta-band-copy">
-        <p class="cta-eyebrow">免費諮詢・材料批發・現場丈量</p>
-        <h2>不確定場地該選哪種材質或孔徑？</h2>
-        <p>拍下場地照片並附上大概長寬高，加 LINE（ID：<strong>{{ .Site.Params.lineId }}</strong>）由屏東內埔工廠窗口直接為您評估建議。</p>
+  <section class="hs-section hs-section-border" aria-label="免費估價與實績">
+    <div class="hs-note hs-cta-box">
+      <div>
+        <p class="hs-eyebrow">免費諮詢 · 材料批發 · 全台與外島配送</p>
+        <h2>不確定場地該用幾號線、幾吋網目或要不要連工帶料？</h2>
+        <p>傳送現場照片與大概長寬高，加 LINE（ID：<strong>{{ .Site.Params.lineId }}</strong>）或致電 {{ .Site.Params.phoneMain }} ／ {{ .Site.Params.phoneAlt }}，由屏東內埔工廠直接評估報價。公開實績涵蓋群創光電、台電核三廠、成功大學化工所、文元國小與屏菸 1936。</p>
       </div>
-      <div class="cta-band-actions">
-        <a class="btn btn-cream" href="{{ .Site.Params.lineUrl }}" target="_blank" rel="noopener noreferrer">加 LINE 免費估價</a>
-        <a class="btn btn-outline-light" href="tel:087786789">來電 {{ .Site.Params.phoneMain }}</a>
+      <div class="hs-hero-actions">
+        <a class="hs-button hs-button-primary" href="{{ .Site.Params.lineUrl }}" target="_blank" rel="noopener noreferrer"><span>加 LINE 免費估價</span><span aria-hidden="true">&nearr;</span></a>
+        <a class="hs-button-text" href="{{ .Site.Params.mainCaseUrl }}">看工程實績 &rarr;</a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+</div>
 {{ end }}

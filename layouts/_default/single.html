@@ -1,45 +1,50 @@
 {{ define "main" }}
-<section class="band band-canvas">
-  <div class="container">
-    <article class="article-shell">
-      <nav class="breadcrumb" aria-label="麵包屑導覽">
-        <ol>
-          <li><a href="{{ "" | relURL }}">首頁</a></li>
-          <li><a href="{{ "posts/" | relURL }}">全部文章</a></li>
-          <li aria-current="page">{{ .Title }}</li>
-        </ol>
-      </nav>
+<div class="container hs-single">
+  <header class="hs-article-header">
+    <a class="hs-back-link" href="{{ "posts/" | relURL }}">
+      <span aria-hidden="true">&larr;</span>
+      <span>返回選購筆記</span>
+    </a>
 
-      <header class="article-head">
-        {{- with .Params.categories }}
-        <p class="article-category"><span class="badge-pill">{{ index . 0 }}</span></p>
-        {{- end }}
-        <h1>{{ .Title }}</h1>
-        <p class="article-meta">
-          <time datetime="{{ .Date.Format "2006-01-02" }}">發佈日期：{{ .Date.Format "2006-01-02" }}</time>
-          <span>作者：{{ .Site.Params.companyShort }}</span>
-          <span>閱讀約 {{ .ReadingTime }} 分鐘</span>
-        </p>
-      </header>
+    <div class="hs-post-meta">
+      {{- with .Params.categories }}
+      <span class="hs-post-category">{{ index . 0 }}</span>
+      <span class="hs-meta-divider" aria-hidden="true">/</span>
+      {{- end }}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006 年 1 月 2 日" }}</time>
+      <span class="hs-meta-divider" aria-hidden="true">/</span>
+      <span>作者：{{ .Site.Params.companyShort }}</span>
+      <span class="hs-meta-divider" aria-hidden="true">/</span>
+      <span>閱讀約 {{ .ReadingTime }} 分鐘</span>
+    </div>
 
+    <h1 class="hs-article-title">{{ .Title }}</h1>
+    {{- with .Description }}
+    <p class="hs-article-summary">{{ . }}</p>
+    {{- end }}
+  </header>
+
+  <div class="hs-article-layout">
+    <aside class="hs-toc" aria-label="文章目錄" hidden>
+      <p class="hs-toc-title">本篇目錄</p>
+      <nav class="hs-toc-nav" aria-label="章節快速跳轉"></nav>
+    </aside>
+
+    <article class="hs-article-body">
       <div class="prose">
         {{ .Content }}
       </div>
 
-      <aside class="article-cta" aria-label="聯絡上慶企業社">
-        <p class="article-cta-eyebrow">工廠直營・免費估價與場勘諮詢</p>
+      <aside class="hs-note hs-article-cta" aria-label="聯絡上慶企業社">
+        <p class="hs-eyebrow">工廠直營 · 免費估價與場勘諮詢</p>
         <h2>需要場勘、規格確認或材料報價？</h2>
         <p>加 LINE（ID：<strong>{{ .Site.Params.lineId }}</strong>）傳送場地照片與大概長寬高，或來電 {{ .Site.Params.phoneMain }} ／ {{ .Site.Params.phoneAlt }}（{{ .Site.Params.businessHours }}）。</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="{{ .Site.Params.lineUrl }}" target="_blank" rel="noopener noreferrer">加 LINE 免費估價</a>
-          <a class="btn btn-dark-secondary" href="{{ .Site.Params.mainProductsUrl }}">回官網看產品規格</a>
+        <div class="hs-hero-actions">
+          <a class="hs-button hs-button-primary" href="{{ .Site.Params.lineUrl }}" target="_blank" rel="noopener noreferrer"><span>加 LINE 免費估價</span><span aria-hidden="true">&nearr;</span></a>
+          <a class="hs-button-text" href="{{ .Site.Params.mainProductsUrl }}">回官網看產品規格 &rarr;</a>
         </div>
       </aside>
-
-      <nav class="article-back" aria-label="文章導覽">
-        <a class="text-link" href="{{ "posts/" | relURL }}">&larr; 返回全部選購文章</a>
-      </nav>
     </article>
   </div>
-</section>
+</div>
 {{ end }}
